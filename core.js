@@ -2,7 +2,7 @@
    Shared by every art direction. Paste your endpoints below. */
 (function () {
   // Form service: Formspree endpoint, e.g. "https://formspree.io/f/abcdwxyz"
-  var FORM_ENDPOINT = "";
+  var FORM_ENDPOINT = "https://formspree.io/f/xvkaekaz";
   // Optional cookie-free click counter, e.g. "https://coffre.goatcounter.com/count"
   var GOATCOUNTER = "";
 

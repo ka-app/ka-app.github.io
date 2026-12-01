@@ -4,4 +4,4 @@
 
 Landing page for Ka, a private second brain that runs on your computer. Every answer cites its source, or it says nothing.
 
-Static site served by GitHub Pages. Before collecting real signups, set `FORM_ENDPOINT` (Formspree) at the top of `core.js`.
+Static site served by GitHub Pages. Signups (beta and founder) go to Formspree; the endpoint is set at the top of `core.js`.
