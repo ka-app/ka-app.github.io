@@ -151,9 +151,11 @@ section{padding-block:clamp(72px,10vw,140px);position:relative}
 .log b{color:var(--fg);font-weight:500}
 .tree{position:relative;font:13px/2 "Geist Mono",monospace;color:var(--muted)}
 .tree b{color:var(--fg);font-weight:500}
-.why{display:flex;gap:14px;align-items:center;justify-content:center;max-width:680px;margin:40px auto 0;text-align:left;color:var(--muted);font-size:16px}
-.why b{color:var(--fg);font-weight:600}
-.why .glyph{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--acc);font:42px/1 'Noto Sans Egyptian Hieroglyphs',sans-serif}
+.whyka{text-align:center;padding-top:clamp(24px,4vw,48px)}
+.whyka .glyph{display:grid;place-items:center;width:112px;height:112px;margin:0 auto 24px;border-radius:28px;border:1px solid var(--line);background:var(--card);color:var(--acc);font:100px/1 'Noto Sans Egyptian Hieroglyphs',sans-serif;padding-bottom:12px;box-shadow:0 0 60px -10px var(--glow)}
+.whyka p{font-size:clamp(18px,2vw,22px);color:var(--muted);max-width:560px;margin:16px auto 0;text-wrap:balance}
+.hcta .whyl{font-size:13px;color:var(--muted);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
+.hcta .whyl:hover{color:var(--fg)}
 .mini{position:relative;height:150px}
 .mini svg{width:100%;height:100%;overflow:visible}
 .mini .nd rect{fill:var(--card);stroke:var(--line2)}
@@ -335,7 +337,7 @@ dialog h3{font-size:24px;letter-spacing:-.03em}
     <div class="head">
       <h1 id="h1">Every answer cites its source. Or it says nothing.</h1>
       <p class="lede fade" id="lede">Ka is a private second brain that runs on your computer. Drop in notes, voice memos, PDFs, photos and emails, unsorted. Ask in plain words. Every sentence points to the file it came from.</p>
-      <div class="hcta fade"><a class="shimmer" id="heroCta" href="#join"><span class="spark"><i></i></span><span class="back"></span>Join the free beta<svg><use href="#i-arrow"/></svg><span class="hi"></span></a><span>Free during the beta. macOS and Windows.</span></div>
+      <div class="hcta fade"><a class="shimmer" id="heroCta" href="#join"><span class="spark"><i></i></span><span class="back"></span>Join the free beta<svg><use href="#i-arrow"/></svg><span class="hi"></span></a><span>Free during the beta. macOS and Windows. <a class="whyl" href="#why">Why &ldquo;Ka&rdquo;?</a></span></div>
     </div>
 
     <div class="stage fade" id="stage" style="--pos:50%">
@@ -453,7 +455,14 @@ dialog h3{font-size:24px;letter-spacing:-.03em}
         <div class="txt"><h3>Runs on a normal laptop</h3><p>No GPU server, no cloud model subscription.</p></div>
       </div></div>
     </div>
-    <p class="why fade"><span class="glyph" aria-hidden="true">𓂓</span><span><b>Why &ldquo;Ka&rdquo;?</b> In ancient Egypt, the ka was your double, the part of you that remembers. Yours lives on your machine, and nowhere else.</span></p>
+  </div>
+</section>
+
+<section class="whyka" id="why" aria-labelledby="why-t">
+  <div class="wrap">
+    <div class="glyph fade" aria-hidden="true">𓂓</div>
+    <h2 class="fade" id="why-t">Why &ldquo;Ka&rdquo;?</h2>
+    <p class="fade">In ancient Egypt, the ka was your double, the part of you that remembers. Yours lives on your machine, and nowhere else.</p>
   </div>
 </section>
 
