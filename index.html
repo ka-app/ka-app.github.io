@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ka: every answer cites its source</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2360A5FA'/%3E%3Cstop offset='1' stop-color='%231E3A8A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='40' height='40' rx='12' fill='url(%23g)'/%3E%3Cpath d='M14 13v17a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4V13M14 13h3.4M34 13h-3.4' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta property="og:title" content="Ka: every answer cites its source. Or it says nothing.">
+<meta property="og:description" content="A private second brain that runs on your computer. Every sentence points to the file it came from.">
+<meta name="twitter:card" content="summary">
+<meta name="description" content="Ka is a private second brain that runs on your computer. Every sentence of every answer cites its source, or it says nothing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&family=Noto+Sans+Egyptian+Hieroglyphs&text=%F0%93%82%93&display=swap" rel="stylesheet">
+<style>
+/* THESIS: you can see where every answer comes from. The first screen is a live wiring diagram: your files beam into Ka, the answer comes out, and each citation lights up the exact wire it travelled on. Refuses the headline-over-screenshot hero.
+   OWN-WORLD: Magic UI + Aceternity grammar. Zinc ground #09090B / #FFFFFF, hairline borders, beams in a blue fade (cyan #22D3EE to #3B5BFF by default, 5 variants), border beam on the Ka core only, cursor spotlight on cards, shimmer buttons, dot grid, spotlight sweep, marquee, bento with cursor spotlight, compare slider, meteors. Geist for text, Geist Mono for file names and numbers only.
+   STORY: watch a question travel from files to a cited answer, then a refusal; see the privacy proof in a bento; compare with a notes app; join.
+   FIRST VIEWPORT: centred headline (2 lines) and two actions; below it the full-width beam diagram: five file nodes left, Ka core centre, answer card right.
+   FORM: Magic UI (MIT) + Aceternity UI patterns, rebuilt in vanilla. Pinned by the user.
+   FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md */
+:root{color-scheme:light dark;
+--bg:light-dark(#FFFFFF,#09090B);--bg2:light-dark(#FAFAFA,#0C0C0F);--card:light-dark(#FFFFFF,#111114);--fg:light-dark(#09090B,#FAFAFA);--muted:light-dark(#62626B,#A1A1AA);
+--line:light-dark(#E4E4E7,rgba(255,255,255,.09));--line2:light-dark(#D4D4D8,rgba(255,255,255,.16));--dot:light-dark(rgba(9,9,11,.16),rgba(255,255,255,.14));
+--from:#60A5FA;--to:#1E3A8A;--acc:light-dark(#1D4ED8,#7FA6F8);--beam-idle:light-dark(rgba(9,9,11,.10),rgba(255,255,255,.10));
+--no:light-dark(#526077,#9AA7BD);--glow:light-dark(color-mix(in oklab,var(--to) 12%,transparent),color-mix(in oklab,var(--to) 26%,transparent));
+--gut:max(5vw,16px,env(safe-area-inset-left,0px))}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.6 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.mono{font-family:"Geist Mono",ui-monospace,monospace}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(40px,6vw,76px);line-height:1;font-weight:600;letter-spacing:-.045em;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,48px);line-height:1.05;font-weight:600;letter-spacing:-.035em;text-wrap:balance}
+h3{font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-.015em}
+.muted{color:var(--muted)}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:var(--gut)}
+section{padding-block:clamp(72px,10vw,140px);position:relative}
+:focus-visible{outline:2px solid var(--to);outline-offset:3px;border-radius:8px}
+
+/* nav */
+.nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:40;width:min(1080px,calc(100% - 24px));display:flex;align-items:center;gap:4px;height:52px;padding:0 8px 0 16px;border-radius:999px;background:color-mix(in oklab,var(--bg) 72%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;margin-right:auto}
+.brand svg{width:22px;height:22px}
+.nav a.l{padding:6px 12px;border-radius:999px;font-size:14px;color:var(--muted);text-decoration:none;transition:color .15s,background-color .15s}
+.nav a.l:hover{color:var(--fg);background:var(--line)}
+.tt{width:36px;height:36px;border-radius:50%;border:0;background:none;display:grid;place-items:center;cursor:pointer;color:var(--muted)}
+.tt:hover{color:var(--fg);background:var(--line)}
+.tt svg{width:18px;height:18px}
+
+/* shimmer button (Magic UI) */
+.shimmer{--speed:3s;--spread:90deg;--cut:.06em;position:relative;z-index:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:#0A0A0C;color:#fff;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;overflow:hidden;white-space:nowrap;transition:transform .2s}
+.shimmer:active{transform:translateY(1px)}
+.shimmer .spark{position:absolute;inset:0;z-index:-3;filter:blur(2px);overflow:visible;container-type:size}
+.shimmer .spark>i{position:absolute;inset:0;height:100cqh;aspect-ratio:1;animation:slide var(--speed) ease-in-out infinite alternate}
+.shimmer .spark>i::before{content:"";position:absolute;inset:-100%;width:auto;background:conic-gradient(from calc(270deg - (var(--spread)*.5)),transparent 0,#fff var(--spread),transparent var(--spread));animation:spin-around calc(var(--speed)*2) infinite linear}
+.shimmer .back{position:absolute;inset:var(--cut);z-index:-2;border-radius:999px;background:#0A0A0C}
+.shimmer .hi{position:absolute;inset:0;border-radius:999px;box-shadow:inset 0 -8px 10px #ffffff1f;transition:box-shadow .3s}
+.shimmer:hover .hi{box-shadow:inset 0 -6px 10px #ffffff3f}
+@keyframes slide{to{transform:translate(calc(100cqw - 100%),0)}}
+@keyframes spin-around{0%{transform:translateZ(0) rotate(0)}15%,35%{transform:translateZ(0) rotate(90deg)}65%,85%{transform:translateZ(0) rotate(270deg)}100%{transform:translateZ(0) rotate(360deg)}}
+.btn2{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;transition:background-color .15s}
+.btn2:hover{background:var(--line)}
+.btn2 svg,.shimmer svg{width:16px;height:16px}
+
+/* hero */
+.hero{padding-top:calc(96px + env(safe-area-inset-top,0px));padding-bottom:48px;overflow:hidden}
+.dots{position:absolute;inset:0;background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:20px 20px;mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 80%);pointer-events:none}
+.spot{position:absolute;top:-30%;left:-10%;width:140%;height:160%;pointer-events:none;opacity:0;animation:spot 2s ease .4s forwards}
+@keyframes spot{0%{opacity:0;transform:translate(-72%,-62%) scale(.5)}100%{opacity:1;transform:translate(-50%,-40%) scale(1)}}
+.hero .head{text-align:center;max-width:900px;margin:0 auto;position:relative}
+.hero .lede{font-size:18px;color:var(--muted);max-width:620px;margin:22px auto 0}
+.hcta{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:28px}
+.hcta>span{font-size:13px;color:var(--muted)}
+.navcta{max-width:0;padding:0!important;border-color:transparent;opacity:0;transform:scale(.96);pointer-events:none;transition:max-width .45s cubic-bezier(.16,1,.3,1),padding .45s cubic-bezier(.16,1,.3,1),opacity .35s,transform .35s}
+.navcta.show{max-width:220px;padding:0 16px!important;border-color:rgba(255,255,255,.12)}
+.navcta.show{opacity:1;transform:none;pointer-events:auto}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:32px}
+.word{display:inline-block;opacity:0;filter:blur(10px)}
+.ready .word{animation:wordin .6s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes wordin{to{opacity:1;filter:blur(0)}}
+
+/* beam diagram */
+.beam-wrap{position:relative;margin-top:56px}
+.diagram{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.6fr);align-items:center;gap:clamp(40px,8vw,120px);padding:24px 0}
+.beams{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.files{display:grid;gap:14px;justify-items:end}
+.node .mono{overflow:hidden;text-overflow:ellipsis}
+.node{position:relative;z-index:1;display:flex;align-items:center;gap:10px;height:44px;padding:0 14px 0 6px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 24px -12px rgba(0,0,0,.25);font-size:13px;white-space:nowrap;transition:border-color .2s,box-shadow .2s,opacity .3s}
+.node .ico{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--bg2);border:1px solid var(--line)}
+.node .ico svg{width:16px;height:16px}
+.node.lit{border-color:color-mix(in oklab,var(--to) 60%,transparent);box-shadow:0 0 0 4px var(--glow)}
+.node.dim{opacity:.35}
+.core{position:relative;z-index:1;width:112px;height:112px;border-radius:28px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;box-shadow:0 0 60px -10px var(--glow)}
+.core svg{width:48px;height:48px}
+.core.thinking{animation:pulse 1.2s ease-in-out infinite}
+.core.refused{box-shadow:0 0 0 1px color-mix(in oklab,var(--no) 35%,transparent),0 0 40px -16px color-mix(in oklab,var(--no) 45%,transparent)}
+@keyframes pulse{50%{box-shadow:0 0 80px 0 var(--glow)}}
+.bb{position:absolute;inset:0;border-radius:inherit;border:1.5px solid transparent;pointer-events:none;-webkit-mask:linear-gradient(transparent,transparent),linear-gradient(#000,#000);-webkit-mask-clip:padding-box,border-box;-webkit-mask-composite:source-in,xor;mask:linear-gradient(transparent,transparent) padding-box,linear-gradient(#000,#000) border-box;mask-composite:intersect}
+.bb::after{content:"";position:absolute;width:var(--s,80px);aspect-ratio:1;background:linear-gradient(to left,var(--from),var(--to),transparent);offset-path:rect(0 auto auto 0 round var(--s,80px));animation:bb var(--d,6s) linear infinite}
+@keyframes bb{from{offset-distance:0%}to{offset-distance:100%}}
+.answer-card{position:relative;z-index:1;border-radius:19px;background:var(--card);padding:20px;min-height:300px}
+.q{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--muted);padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.q svg{width:16px;height:16px;flex:none}
+.q b{color:var(--fg);font-weight:500}
+.ans{font-size:17px;line-height:1.65;min-height:5em}
+.ans .w{opacity:0;filter:blur(8px);transition:opacity .4s,filter .4s}
+.ans .w.on{opacity:1;filter:none}
+.cite{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;margin-left:3px;border-radius:6px;border:1px solid var(--line2);background:var(--bg2);font:500 11px "Geist Mono",monospace;vertical-align:2px;cursor:pointer;opacity:0;transform:scale(.6);transition:opacity .3s,transform .3s cubic-bezier(.34,1.56,.64,1),background-color .15s,border-color .15s,color .15s}
+.cite.on{opacity:1;transform:none}
+.cite:hover,.cite.hot{background:var(--to);border-color:var(--to);color:#fff}
+.nw{white-space:nowrap}
+.refuse{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px 14px;border-radius:12px;border:1px dashed color-mix(in oklab,var(--no) 45%,transparent);background:color-mix(in oklab,var(--no) 6%,transparent);color:var(--fg);font-size:14px;line-height:1.5;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+.refuse.on{opacity:1;transform:none}
+.refuse svg{width:18px;height:18px;flex:none;margin-top:1px}
+.refuse b{display:block;color:var(--fg)}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;font-size:12px;color:var(--muted)}
+.replay{border:0;background:none;color:var(--muted);font-size:12px;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
+
+/* marquee */
+.marquee{display:flex;overflow:hidden;gap:12px;--gap:12px;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee .track{display:flex;gap:var(--gap);flex:none;animation:mq 40s linear infinite}
+.marquee.rev .track{animation-direction:reverse}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(calc(-100% - var(--gap)))}}
+.chip{display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);white-space:nowrap;font-size:14px}
+.chip svg{width:18px;height:18px;color:var(--muted)}
+.chip .mono{font-size:12px;color:var(--muted)}
+
+/* bento + magic card */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(220px,auto);gap:14px;margin-top:48px}
+.mc{position:relative;border-radius:20px;background:var(--line);padding:1px;overflow:hidden;--mx:-400px;--my:-400px}
+.mc::before{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--mx) var(--my),var(--to),var(--from) 40%,transparent 70%);opacity:0;transition:opacity .3s}
+.mc:hover::before{opacity:1}
+.mc>.in{position:relative;height:100%;border-radius:19px;background:var(--card);padding:24px;display:flex;flex-direction:column;overflow:hidden}
+.mc>.in::before{content:"";position:absolute;inset:0;background:radial-gradient(300px circle at var(--mx) var(--my),var(--glow),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.mc:hover>.in::before{opacity:1}
+.mc .txt{position:relative;margin-top:auto}
+.mc .txt p{color:var(--muted);font-size:15px;margin-top:6px}
+.b1{grid-column:span 4}.b3{grid-column:span 2}.b4{grid-column:span 3}.b5{grid-column:span 3}
+.ticker{font:600 clamp(64px,9vw,120px)/1 Geist,sans-serif;letter-spacing:-.06em;position:relative}
+.retro{position:absolute;inset:0;overflow:hidden;perspective:200px;opacity:.5;pointer-events:none}
+.retro>div{position:absolute;inset:0;transform:rotateX(65deg)}
+.retro>div>i{position:absolute;inset:0 -300% 0;margin-left:-50%;height:300vh;width:600vw;transform-origin:100% 0 0;background-image:linear-gradient(to right,var(--line2) 1px,transparent 0),linear-gradient(to bottom,var(--line2) 1px,transparent 0);background-size:48px 48px;animation:grid 15s linear infinite}
+.retro::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--card) 5%,transparent 90%)}
+@keyframes grid{0%{transform:translateY(-50%)}100%{transform:translateY(0)}}
+.log{position:relative;font:12px/1.9 "Geist Mono",monospace;color:var(--muted)}
+.log b{color:var(--fg);font-weight:500}
+.tree{position:relative;font:13px/2 "Geist Mono",monospace;color:var(--muted)}
+.tree b{color:var(--fg);font-weight:500}
+.why{display:flex;gap:14px;align-items:center;justify-content:center;max-width:680px;margin:40px auto 0;text-align:left;color:var(--muted);font-size:16px}
+.why b{color:var(--fg);font-weight:600}
+.why .glyph{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--acc);font:42px/1 'Noto Sans Egyptian Hieroglyphs',sans-serif}
+.mini{position:relative;height:150px}
+.mini svg{width:100%;height:100%;overflow:visible}
+.mini .nd rect{fill:var(--card);stroke:var(--line2)}
+.mini .nd text{fill:var(--fg);font-family:Geist,sans-serif}
+.mini .nd .hub rect{fill:url(#g-brand);stroke:none}
+.mini .nd .hub text{fill:#fff}
+.mini .nd>g{opacity:0;transform:scale(.85);transform-box:fill-box;transform-origin:center;transition:opacity .5s cubic-bezier(.16,1,.3,1) calc(var(--k,0)*.12s),transform .6s cubic-bezier(.16,1,.3,1) calc(var(--k,0)*.12s)}
+.mini .ed path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .8s cubic-bezier(.65,0,.35,1) calc(.5s + var(--k,0)*.1s)}
+.mini.on .nd>g{opacity:1;transform:none}
+.mini.on .ed path{stroke-dashoffset:0}
+.mini .pl{fill:var(--acc)}
+.os{display:flex;gap:10px;position:relative}
+.os span{padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-size:13px}
+
+/* video */
+.video{position:relative;aspect-ratio:16/9;max-width:960px;margin:48px auto 0;border-radius:24px;border:1px solid var(--line);background:linear-gradient(135deg,color-mix(in oklab,var(--from) 18%,var(--card)),color-mix(in oklab,var(--to) 22%,var(--card)));overflow:hidden;display:grid;place-items:center}
+.video .frame{position:absolute;inset:8%;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 30px 60px -20px rgba(0,0,0,.4);padding:4% 5%;display:grid;align-content:start;gap:3%;transition:filter .3s}
+.video .frame i{display:block;height:12px;border-radius:6px;background:var(--line)}
+.video:hover .frame{filter:blur(2px)}
+.playb{position:relative;z-index:2;width:96px;height:96px;border-radius:50%;border:0;cursor:pointer;background:color-mix(in oklab,var(--to) 22%,transparent);display:grid;place-items:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.playb::after{content:"";position:absolute;inset:14px;border-radius:50%;background:linear-gradient(135deg,var(--from),var(--to));box-shadow:0 8px 30px -6px var(--to);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.playb:hover::after{transform:scale(1.08)}
+.playb svg{position:relative;z-index:1;width:26px;height:26px;color:#fff;margin-left:4px}
+.vcap{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-size:13px;color:var(--muted);z-index:2}
+
+/* hero compare stage (Aceternity compare around the Magic UI beam diagram) */
+.stage{position:relative;margin-top:40px;touch-action:pan-y;border-radius:28px;border:1px solid var(--line);background:color-mix(in oklab,var(--bg) 70%,transparent);padding:clamp(12px,2vw,24px);overflow:hidden}
+.stage .beam-wrap{margin-top:0}
+.notes{position:absolute;inset:0;z-index:4;background:var(--bg2);clip-path:inset(0 calc(100% - var(--pos,50%)) 0 0);padding:52px clamp(12px,2vw,24px) clamp(12px,2vw,24px);display:flex}
+.ntag,.ctag{font:500 12px "Geist Mono",monospace;padding:4px 10px;border-radius:999px;border:1px solid var(--line2);background:var(--card)}
+.ntag{position:absolute;top:14px;left:16px}
+.ctag{position:absolute;top:14px;right:16px;z-index:3}
+.app{--pk:light-dark(#F6F6F7,#1B1B1F);--pk2:light-dark(#EDEDEF,#232328);--pkl:light-dark(#DCDCE0,#34343B);--lk:light-dark(#44508A,#A3ADDB);flex:1;display:flex;flex-direction:column;border-radius:12px;border:1px solid var(--pkl);background:light-dark(#FFFFFF,#18181B);overflow:hidden;font:13px/1.5 Inter,system-ui,sans-serif;color:var(--fg);box-shadow:0 20px 50px -30px rgba(0,0,0,.45);text-align:left}
+.app .tb{display:flex;align-items:flex-end;gap:8px;height:38px;padding:0 10px;background:var(--pk2);border-bottom:1px solid var(--pkl);flex:none}
+.app .lights{display:flex;gap:6px;align-self:center;margin-right:8px}.app .lights i{width:11px;height:11px;border-radius:50%;background:var(--pkl)}
+.app .tab{display:flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:8px 8px 0 0;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
+.app .tab.on{background:light-dark(#FFFFFF,#18181B);color:var(--fg);border:1px solid var(--pkl);border-bottom:0;margin-bottom:-1px;height:31px}
+.app .tab b{font-weight:400;opacity:.5}
+.app .body{flex:1;display:grid;grid-template-columns:200px minmax(0,1fr) 220px;min-height:0}
+.app .side{background:var(--pk);border-right:1px solid var(--pkl);padding:10px 8px;overflow:hidden;font-size:12.5px}
+.app .sh,.app .rh{font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:2px 8px 8px}
+.app .f{display:flex;align-items:center;gap:6px;padding:2px 8px;border-radius:5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app .f.d{color:var(--fg)}.app .f.d::before{content:"";width:0;height:0;border:4px solid transparent;border-top:5px solid currentColor;border-bottom:0;margin-right:2px;opacity:.6}
+.app .f.c::before{border:4px solid transparent;border-left:5px solid currentColor;border-right:0;margin:0 3px 0 0}
+.app .f.on{background:var(--pk2);color:var(--fg)}
+.app .f small{margin-left:auto;font-size:11px;opacity:.7}
+.app .i1{padding-left:22px}.app .i2{padding-left:36px}.app .i3{padding-left:50px}
+.app .doc{padding:18px clamp(16px,2.4vw,32px);overflow:hidden}
+.app .fm{font:11.5px/1.7 "Geist Mono",monospace;color:var(--muted);background:var(--pk);border:1px solid var(--pkl);border-radius:8px;padding:8px 12px;margin-bottom:14px}
+.app .fm b{font-weight:400;color:var(--fg)}
+.app h4{font-size:21px;font-weight:700;letter-spacing:-.02em;margin:0 0 10px}
+.app ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.app .ln{color:var(--lk);text-decoration:underline;text-decoration-color:color-mix(in oklab,var(--lk) 40%,transparent);text-underline-offset:2px}
+.app .ln.u{opacity:.55;text-decoration-style:dashed}
+.app .tg{display:inline-block;font-size:11.5px;padding:0 7px;border-radius:999px;background:color-mix(in oklab,var(--lk) 14%,transparent);color:var(--lk)}
+.app .dim{color:var(--muted)}
+.app .rp{border-left:1px solid var(--pkl);background:var(--pk);padding:10px;overflow:hidden;display:flex;flex-direction:column;gap:6px}
+.app .sf{display:flex;align-items:center;gap:6px;height:30px;padding:0 8px;border-radius:6px;border:1px solid var(--pkl);background:light-dark(#FFFFFF,#18181B);font-size:12.5px}
+.app .sf svg{width:13px;height:13px;color:var(--muted)}
+.app .sf i{width:1px;height:14px;background:var(--fg);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.app .nr{font-size:12.5px;color:var(--muted);padding:6px 4px 10px;border-bottom:1px solid var(--pkl)}
+.app .bl{font-size:12px;color:var(--muted);padding:2px 4px}
+.app .bl b{font-weight:500;color:var(--fg)}
+.handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:48px;margin-left:-24px;z-index:5;display:grid;place-items:center;pointer-events:none}
+.handle:focus-visible i{outline:2px solid var(--acc);outline-offset:3px}
+@media(hover:hover){.stage{cursor:ew-resize}}
+.handle::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:linear-gradient(to bottom,transparent,var(--from) 20%,var(--to) 80%,transparent)}
+.handle i{position:relative;width:40px;height:40px;border-radius:12px;background:var(--card);border:1px solid var(--line2);display:grid;place-items:center;box-shadow:0 0 0 6px var(--glow),0 10px 24px -8px rgba(0,0,0,.4)}
+.handle svg{width:16px;height:16px}
+.handle em{position:absolute;top:50%;left:calc(50% + 28px);transform:translateY(-50%);font:600 12px Geist,sans-serif;font-style:normal;padding:4px 10px;border-radius:999px;color:#fff;background:linear-gradient(90deg,var(--from),var(--to));white-space:nowrap;animation:nudge 1.8s ease-in-out infinite}
+.handle.used em{display:none}
+@keyframes nudge{0%,100%{transform:translateY(-50%)}50%{transform:translate(8px,-50%)}}
+.stagecap{text-align:center;color:var(--muted);font-size:14px;margin-top:14px}
+.card-mc{z-index:1;border-radius:20px;box-shadow:0 30px 80px -30px rgba(0,0,0,.35)}
+.card-mc>.in.answer-card{border:0;box-shadow:none;padding:20px;display:block}
+.panel-in{padding:clamp(22px,3vw,36px)!important;display:block!important;border-radius:23px!important}
+.join .mc{border-radius:24px}
+
+/* join */
+.join .grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin-top:48px}
+.panel{position:relative;border-radius:24px;border:1px solid var(--line);background:var(--card);padding:clamp(22px,3vw,36px);overflow:hidden}
+form{display:grid;gap:20px;position:relative}
+label.f,legend{display:block;font-size:14px;font-weight:600;margin-bottom:8px;padding:0}
+input[type=email]{width:100%;height:48px;padding:0 16px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);color:var(--fg);font:400 16px Geist,sans-serif;transition:border-color .15s,box-shadow .15s}
+input[type=email]:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px var(--glow)}
+fieldset{border:0;margin:0;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+.opt span{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);font-size:14px;transition:all .2s}
+.opt span::before{content:"";width:14px;height:14px;border-radius:4px;border:1.5px solid var(--line2);transition:all .2s;flex:none}
+.opt input:checked+span{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(90deg,var(--from),var(--to)) border-box;border:1px solid transparent}
+.opt input:checked+span::before{background:linear-gradient(135deg,var(--from),var(--to)) center/100% 100%;border-color:transparent;box-shadow:inset 0 0 0 3px var(--card)}
+.opt input:focus-visible+span{outline:2px solid var(--to);outline-offset:2px}
+.msg{font-size:14px;padding:12px 14px;border-radius:12px}
+.msg.ok{border:1px solid color-mix(in oklab,var(--to) 40%,transparent);background:var(--glow)}
+.msg.err{border:1px solid color-mix(in oklab,var(--no) 40%,transparent);color:var(--no)}
+.founder{display:flex;flex-direction:column;gap:16px}
+.price{display:flex;align-items:baseline;gap:12px}
+.price b{font-size:64px;line-height:1;letter-spacing:-.06em;font-weight:600}
+.price s{color:var(--muted);font-size:20px}
+.founder ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;color:var(--muted);font-size:15px}
+.founder li{display:flex;gap:10px}
+.founder li svg{width:18px;height:18px;flex:none;color:var(--acc)}
+.founder .btn2{margin-top:auto;justify-content:center}
+
+/* faq */
+.faq{max-width:760px;margin:40px auto 0}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;font-weight:500;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary svg{width:18px;height:18px;flex:none;transition:transform .3s cubic-bezier(.16,1,.3,1);color:var(--muted)}
+details[open] summary svg{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:10px;max-width:62ch}
+
+/* final cta with meteors */
+.final{overflow:hidden;text-align:center;border-top:1px solid var(--line)}
+.meteor{position:absolute;top:-10px;width:2px;height:2px;border-radius:50%;background:var(--muted);box-shadow:0 0 0 1px #ffffff10;transform:rotate(215deg);animation:meteor linear infinite}
+.meteor::after{content:"";position:absolute;top:50%;transform:translateY(-50%);width:60px;height:1px;background:linear-gradient(90deg,var(--muted),transparent)}
+@keyframes meteor{0%{transform:rotate(215deg) translateX(0);opacity:1}70%{opacity:1}100%{transform:rotate(215deg) translateX(-700px);opacity:0}}
+footer{padding-block:32px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+
+dialog{border:1px solid var(--line);padding:0;border-radius:24px;background:var(--card);color:var(--fg);width:min(460px,calc(100vw - 32px));overflow:hidden}
+dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
+dialog[open]{animation:pop .35s cubic-bezier(.16,1,.3,1)}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}}
+dialog form{padding:28px}
+dialog h3{font-size:24px;letter-spacing:-.03em}
+.x{position:absolute;top:0;right:0;width:36px;height:36px;border-radius:10px;border:0;background:none;color:var(--muted);cursor:pointer;display:grid;place-items:center}
+.x:hover{background:var(--line);color:var(--fg)}
+.x svg{width:16px;height:16px}
+
+.fade{opacity:0;transform:translateY(16px);filter:blur(6px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1),filter .8s}
+.fade.in{opacity:1;transform:none;filter:none}
+
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
+@media(max-width:900px){.app .body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}.app .side{display:none}.app .rp{border-left:0;border-top:1px solid var(--pkl)}.app .tab:not(.on){display:none}.ctag{top:14px;right:16px}.diagram{grid-template-columns:minmax(0,1fr);gap:28px}.files{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));justify-items:stretch}.core{margin:0 auto}.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.b1,.b3{grid-column:span 2}.b4,.b5{grid-column:span 1}.join .grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.nav a.l{display:none}.node{white-space:nowrap;overflow:hidden;padding-right:10px}.bento{grid-template-columns:minmax(0,1fr)}.b1,.b3,.b4,.b5{grid-column:span 1}.files{grid-template-columns:repeat(2,minmax(0,1fr))}.node{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.word,.fade{opacity:1;filter:none;transform:none}}
+</style>
+</head>
+<body>
+<!-- Ka landing, direction "Signal": Magic UI (MIT) and Aceternity UI patterns (border beam, animated beam, shimmer button, marquee, magic card, retro grid, spotlight, compare, meteors), rebuilt without React. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><linearGradient id="g-brand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--from)"/><stop offset="1" style="stop-color:var(--to)"/></linearGradient></defs>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 11a7 7 0 0014 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6 2.5h8l4.5 4.5v14.5H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2.5V7h4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 13h6M9 16.5h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 7l8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.5" cy="9.5" r="1.8" fill="currentColor"/><path d="M3.5 17l5-5 4 4 3-3 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.5" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lr" viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="logo-ka" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="12" fill="url(#g-brand)"/><path d="M14 13v17a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4V13M14 13h3.4M34 13h-3.4" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="#top" title="Ka: your double, the part of you that remembers"><svg><use href="#logo-ka"/></svg>Ka</a>
+  <a class="l" href="#how">How it works</a><a class="l" href="#privacy">Privacy</a><a class="l" href="#faq">FAQ</a>
+  <button class="tt" type="button" id="tt" aria-label="Switch theme"><svg><use href="#i-moon"/></svg></button>
+  <a class="shimmer navcta" id="navCta" href="#join" inert style="height:38px;padding:0 16px;font-size:14px"><span class="spark"><i></i></span><span class="back"></span>Join the beta<span class="hi"></span></a>
+</nav>
+
+<main id="top">
+<section class="hero">
+  <div class="dots" aria-hidden="true"></div>
+  <svg class="spot" viewBox="0 0 3787 2842" fill="none" aria-hidden="true"><g filter="url(#sf)"><ellipse cx="1924.71" cy="273.501" rx="1924.71" ry="273.501" transform="matrix(-0.822377 -0.568943 -0.568943 0.822377 3631.88 2291.09)" fill="var(--to)" fill-opacity=".14"/></g><defs><filter id="sf" x="0.86" y="0.84" width="3785.16" height="2840.26" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="151"/></filter></defs></svg>
+  <div class="wrap">
+    <div class="head">
+      <h1 id="h1">Every answer cites its source. Or it says nothing.</h1>
+      <p class="lede fade" id="lede">Ka is a private second brain that runs on your computer. Drop in notes, voice memos, PDFs, photos and emails, unsorted. Ask in plain words. Every sentence points to the file it came from.</p>
+      <div class="hcta fade"><a class="shimmer" id="heroCta" href="#join"><span class="spark"><i></i></span><span class="back"></span>Join the free beta<svg><use href="#i-arrow"/></svg><span class="hi"></span></a><span>Free during the beta. macOS and Windows.</span></div>
+    </div>
+
+    <div class="stage fade" id="stage" style="--pos:50%">
+    <div class="beam-wrap" id="bw">
+      <div class="diagram" id="diagram" aria-label="Example: files flow into Ka, which answers with a source for each sentence">
+        <svg class="beams" id="beams" aria-hidden="true"></svg>
+        <div class="files">
+          <div class="node" data-n="0"><span class="ico"><svg><use href="#i-mic"/></svg></span>Voice memo, 14 Mar</div>
+          <div class="node" data-n="1"><span class="ico"><svg><use href="#i-pdf"/></svg></span><span class="mono">devis-duval-signe.pdf</span></div>
+          <div class="node" data-n="2"><span class="ico"><svg><use href="#i-mail"/></svg></span>Email, Paul Duval</div>
+          <div class="node" data-n="3"><span class="ico"><svg><use href="#i-img"/></svg></span><span class="mono">IMG_2207.HEIC</span></div>
+          <div class="node" data-n="4"><span class="ico"><svg><use href="#i-note"/></svg></span><span class="mono">kitchen-ideas.md</span></div>
+        </div>
+        <div class="core" id="core"><svg><use href="#logo-ka"/></svg><span class="bb" style="--s:60px;--d:5s"></span></div>
+        <div class="mc card-mc" id="card"><div class="in answer-card">
+          <div class="q"><svg><use href="#i-search"/></svg><b id="qtext">When did I accept the kitchen quote, and for how much?</b></div>
+          <p class="ans" id="ans"></p>
+          <div class="refuse" id="refuse"><svg><use href="#i-warn"/></svg><div><b>"Did the plumber already get paid?"</b>No source for this. Nothing in your files mentions it, so I won't guess.</div></div>
+          <div class="foot"><span>Example vault, names are made up.</span><button class="replay" type="button" id="replay">Replay</button></div>
+        </div></div>
+      </div>
+    </div>
+    <div class="notes" id="notes" aria-label="The same question in a typical notes app">
+      <span class="ntag">A typical notes app</span>
+      <div class="app" aria-hidden="true">
+        <div class="tb"><span class="lights"><i></i><i></i><i></i></span><span class="tab on">Kitchen renovation</span><span class="tab">2026-03-14</span><span class="tab">Untitled 14</span></div>
+        <div class="body">
+          <div class="side">
+            <div class="sh">Vault</div>
+            <div class="f d">Daily notes</div>
+            <div class="f i1">2026-03-12</div>
+            <div class="f i1">2026-03-14</div>
+            <div class="f d">Renovation</div>
+            <div class="f d i1">Kitchen</div>
+            <div class="f on i2">Kitchen renovation</div>
+            <div class="f c i2">Quotes</div>
+            <div class="f i2">Untitled 14</div>
+            <div class="f c">Inbox<small>37</small></div>
+            <div class="f">voice-0314.m4a</div>
+            <div class="f">final_v3 (2).pdf</div>
+            <div class="f">Untitled 15</div>
+          </div>
+          <div class="doc">
+            <div class="fm">---<br><b>tags:</b> kitchen, todo, money<br><b>status:</b> ongoing<br>---</div>
+            <h4>Kitchen renovation</h4>
+            <ul>
+              <li>Call <span class="ln">[[Paul Duval]]</span> about the quote</li>
+              <li>Quote v3 signed? see <span class="ln u">[[Quotes/final_v3]]</span></li>
+              <li><span class="ln u">[[Plumber]]</span> paid?? check bank</li>
+              <li>Voice memo from Saturday, <span class="dim">not transcribed</span></li>
+            </ul>
+            <p style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap"><span class="tg">#kitchen</span><span class="tg">#todo</span><span class="tg">#money</span></p>
+          </div>
+          <div class="rp">
+            <div class="rh">Search</div>
+            <div class="sf"><svg><use href="#i-search"/></svg>did I pay the plumber<i></i></div>
+            <p class="nr">No matches found.</p>
+            <div class="rh">Backlinks</div>
+            <p class="bl"><b>Linked mentions</b> 0</p>
+            <p class="bl"><b>Unlinked mentions</b> 3</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <span class="ctag">Ka</span>
+    <div class="handle" id="handle" role="slider" tabindex="0" aria-label="Compare a notes app with Ka" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i><svg><use href="#i-lr"/></svg></i><em id="dragme">Move across</em></div>
+    </div>
+    <p class="stagecap fade" id="stagecap">Move your mouse across: a typical notes app on the left, Ka on the right.</p>
+  </div>
+</section>
+
+<section id="how" style="padding-top:40px">
+  <div class="wrap" style="text-align:center">
+    <h2 class="fade">Drop it in. Never file it.</h2>
+    <p class="muted fade" style="font-size:18px;margin:16px auto 0;max-width:560px">Voice is transcribed on your machine. People, projects and places are pulled out and linked. You never make a folder or a tag.</p>
+  </div>
+  <div style="display:grid;gap:12px;margin-top:48px" class="fade">
+    <div class="marquee"><div class="track" id="mq1"></div><div class="track" aria-hidden="true"></div></div>
+    <div class="marquee rev"><div class="track" id="mq2"></div><div class="track" aria-hidden="true"></div></div>
+  </div>
+</section>
+
+<section id="privacy" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="fade" style="max-width:12em">Your memory stays on your machine.</h2>
+    <p class="muted fade" style="font-size:18px;margin-top:16px;max-width:520px">Built for people who read the network log before they trust an app.</p>
+    <div class="bento">
+      <div class="mc b1 fade"><div class="in">
+        <div class="retro" aria-hidden="true"><div><i></i></div></div>
+        <div class="ticker" id="ticker">0</div>
+        <div class="txt"><h3>Network calls. Zero telemetry.</h3><p>Indexing, transcription and answers run on your computer. No account. Unplug the router and it works the same.</p></div>
+      </div></div>
+      <div class="mc b3 fade"><div class="in">
+        <div class="mini" id="mini"><svg viewBox="0 0 300 150" aria-hidden="true">
+          <g class="ed" stroke="var(--line2)" stroke-width="1.4" fill="none">
+            <path pathLength="1" d="M58 30L150 75"/><path pathLength="1" d="M242 30L150 75"/><path pathLength="1" d="M58 120L150 75"/><path pathLength="1" d="M242 120L150 75"/><path pathLength="1" d="M58 30L242 30" style="--k:4"/>
+          </g>
+          <g id="pulses"></g>
+          <g class="nd" font-size="11" text-anchor="middle" dominant-baseline="central">
+            <g style="--k:1"><rect x="18" y="18" width="80" height="24" rx="12"/><text x="58" y="30">Paul Duval</text></g>
+            <g style="--k:2"><rect x="194" y="18" width="96" height="24" rx="12"/><text x="242" y="30">Quote €8,420</text></g>
+            <g style="--k:3"><rect x="22" y="108" width="72" height="24" rx="12"/><text x="58" y="120">Lyon flat</text></g>
+            <g style="--k:4"><rect x="200" y="108" width="84" height="24" rx="12"/><text x="242" y="120">Voice memo</text></g>
+            <g class="hub"><rect x="110" y="61" width="80" height="28" rx="14" fill="url(#g-brand)"/><text x="150" y="75" fill="#fff" font-weight="600">Kitchen</text></g>
+          </g>
+        </svg></div>
+        <div class="txt"><h3>A graph of your life</h3><p>People, projects, places, linked automatically.</p></div>
+      </div></div>
+      <div class="mc b4 fade"><div class="in">
+        <div class="tree"><b>~/Ka</b><br>├ vault.db<br>├ index/<br>└ export/ <span style="color:var(--acc)">.md .json</span></div>
+        <div class="txt"><h3>Open file format</h3><p>Documented on disk. Export everything to plain files, anytime.</p></div>
+      </div></div>
+      <div class="mc b5 fade"><div class="in">
+        <div class="os"><span>macOS · Apple Silicon</span><span>Windows</span></div>
+        <div class="txt"><h3>Runs on a normal laptop</h3><p>No GPU server, no cloud model subscription.</p></div>
+      </div></div>
+    </div>
+    <p class="why fade"><span class="glyph" aria-hidden="true">𓂓</span><span><b>Why &ldquo;Ka&rdquo;?</b> In ancient Egypt, the ka was your double, the part of you that remembers. Yours lives on your machine, and nowhere else.</span></p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2 class="fade" style="text-align:center">See it refuse, in 60 seconds.</h2>
+    <div class="video fade" id="video">
+      <!-- Replace .frame with: <video src="demo.mp4" controls playsinline poster="poster.jpg"></video> -->
+      <div class="frame" aria-hidden="true"><i style="width:40%"></i><i style="width:90%"></i><i style="width:75%"></i><i style="width:82%"></i><i style="width:30%"></i></div>
+      <button class="playb" type="button" aria-label="Demo video coming soon"><svg><use href="#i-play"/></svg></button>
+      <span class="vcap" id="vcap">Recorded with Wi-Fi off: a question, a cited answer, then a refusal.</span>
+    </div>
+  </div>
+</section>
+
+
+<section id="join" class="join" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="fade" style="text-align:center">Get in early.</h2>
+    <div class="grid">
+      <div class="mc fade"><div class="in panel-in">
+        <form id="beta-form" novalidate>
+          <div><h3 style="font-size:24px;letter-spacing:-.03em">Join the free beta</h3><p class="muted" style="margin-top:6px">One email when your invite is ready. No newsletter.</p></div>
+          <div><label class="f" for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required placeholder="you@example.com"></div>
+          <fieldset><legend>What would make you trust Ka? <span class="muted" style="font-weight:400">Optional</span></legend>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" name="trust" value="open-code"><span>Open source code</span></label>
+              <label class="opt"><input type="checkbox" name="trust" value="audit"><span>An independent audit</span></label>
+              <label class="opt"><input type="checkbox" name="trust" value="no-network"><span>Seeing it run offline</span></label>
+              <label class="opt"><input type="checkbox" name="trust" value="export"><span>A documented export</span></label>
+              <label class="opt"><input type="checkbox" name="trust" value="sources"><span>Checking sources myself</span></label>
+              <label class="opt"><input type="checkbox" name="trust" value="known-dev"><span>Knowing who builds it</span></label>
+            </div>
+          </fieldset>
+          <button class="shimmer" type="submit" style="justify-self:start"><span class="spark"><i></i></span><span class="back"></span>Request an invite<span class="hi"></span></button>
+          <p class="msg err" data-err hidden></p>
+          <p class="msg ok" data-ok hidden></p>
+        </form>
+      </div>
+      </div>
+      <div class="mc fade" id="founder"><div class="in founder">
+        <h3 style="font-size:24px;letter-spacing:-.03em">Founding member</h3>
+        <div class="price"><b>$39</b><s>$79</s></div>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>First paid version at half price</li>
+          <li><svg><use href="#i-check"/></svg>Beta access before everyone else</li>
+          <li><svg><use href="#i-check"/></svg>Refundable until launch</li>
+        </ul>
+        <button class="btn2" type="button" data-founder>Get founder pricing</button>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="fade" style="text-align:center">Questions</h2>
+    <div class="faq fade">
+      <details><summary>What happens when it doesn't know?<svg><use href="#i-plus"/></svg></summary><p>It says so. If no file in your vault supports a sentence, that sentence is not written. You get "no source for this" instead of a confident guess.</p></details>
+      <details><summary>Does anything leave my computer?<svg><use href="#i-plus"/></svg></summary><p>No. There is no server to send to. The model, the index and your files all live on your disk.</p></details>
+      <details><summary>What hardware do I need?<svg><use href="#i-plus"/></svg></summary><p>A Mac with Apple Silicon or a recent Windows PC. The model is small on purpose so it runs on an ordinary laptop.</p></details>
+      <details><summary>When is the beta?<svg><use href="#i-plus"/></svg></summary><p>Invites go out in small batches. Founding members get theirs first.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="final">
+  <div class="wrap" style="position:relative">
+    <h2 class="fade">Your files already know the answer.</h2>
+    <p class="muted fade" style="font-size:18px;margin:16px auto 32px;max-width:480px">Ka just shows you where it is.</p>
+    <a class="shimmer fade" href="#join"><span class="spark"><i></i></span><span class="back"></span>Join the free beta<svg><use href="#i-arrow"/></svg><span class="hi"></span></a>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>Ka. Made by an independent developer.</span><span>Demo content is illustrative.</span></div></footer>
+
+<dialog id="founder-dialog" aria-labelledby="fd-title">
+  <form id="founder-form" novalidate>
+    <button class="x" type="button" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
+    <h3 id="fd-title">Founder pricing isn't open yet.</h3>
+    <p class="muted">Thanks for asking. Leave your email and you'll get the founder offer first. No payment now.</p>
+    <div><label class="f" for="founder-email">Email</label><input type="email" id="founder-email" name="email" autocomplete="email" required placeholder="you@example.com"></div>
+    <button class="shimmer" type="submit"><span class="spark"><i></i></span><span class="back"></span>Notify me first<span class="hi"></span></button>
+    <p class="msg err" data-err hidden></p>
+    <p class="msg ok" data-ok hidden></p>
+  </form>
+</dialog>
+
+<script src="core.js"></script>
+<script>
+{
+const RED = window.Ka && Ka.reduced;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const wait = ms => new Promise(r => setTimeout(r, RED ? 0 : ms));
+const NS = "http://www.w3.org/2000/svg";
+
+/* Text generate (Aceternity): headline words blur in */
+const h1 = $("#h1"); h1.innerHTML = h1.textContent.split(" ").map((w,i) => `<span class="word" style="animation-delay:${i*.08}s">${w}</span>`).join(" ");
+requestAnimationFrame(() => document.body.classList.add("ready"));
+
+/* Fade-in on view */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.15});
+$$(".fade").forEach((el,i) => { if (el.closest(".hero")) setTimeout(() => el.classList.add("in"), 500 + i*120); else io.observe(el); });
+
+/* Animated beams (Magic UI AnimatedBeam): curved paths from each file to the core, core to card */
+const diagram = $("#diagram"), svg = $("#beams"), core = $("#core"), card = $("#card");
+const nodes = $$(".node");
+let paths = [];
+function center(el, side) { const d = diagram.getBoundingClientRect(), r = el.getBoundingClientRect();
+  const x = side === "r" ? r.right - d.left : side === "l" ? r.left - d.left : r.left + r.width/2 - d.left;
+  const y = side === "t" ? r.top - d.top : side === "b" ? r.bottom - d.top : r.top + r.height/2 - d.top; return [x, y]; }
+function drawBeams() {
+  const stacked = innerWidth <= 900;
+  svg.innerHTML = `<defs>${[0,1,2,3,4,5].map(i => `<linearGradient id="bg${i}" gradientUnits="userSpaceOnUse"><stop stop-color="var(--from)" stop-opacity="0"/><stop stop-color="var(--from)"/><stop offset="32.5%" stop-color="var(--to)"/><stop offset="100%" stop-color="var(--to)" stop-opacity="0"/></linearGradient>`).join("")}</defs>`;
+  paths = [];
+  const targets = nodes.map(n => [n, stacked ? "b" : "r", core, stacked ? "t" : "l"]).concat([[core, stacked ? "b" : "r", card, stacked ? "t" : "l"]]);
+  targets.forEach(([a, sa, b, sb], i) => {
+    const [x1,y1] = center(a, sa), [x2,y2] = center(b, sb);
+    const d = stacked ? `M${x1},${y1} C${x1},${(y1+y2)/2} ${x2},${(y1+y2)/2} ${x2},${y2}` : `M${x1},${y1} C${(x1+x2)/2},${y1} ${(x1+x2)/2},${y2} ${x2},${y2}`;
+    const base = document.createElementNS(NS, "path"); base.setAttribute("d", d); base.setAttribute("fill","none"); base.setAttribute("stroke","var(--beam-idle)"); base.setAttribute("stroke-width","2");
+    const glow = document.createElementNS(NS, "path"); glow.setAttribute("d", d); glow.setAttribute("fill","none"); glow.setAttribute("stroke",`url(#bg${i})`); glow.setAttribute("stroke-width","2.5"); glow.setAttribute("stroke-linecap","round"); glow.style.opacity = 0; glow.style.transition = "opacity .3s";
+    svg.append(base, glow);
+    paths.push({glow, grad: svg.querySelector(`#bg${i}`), x1, y1, x2, y2, t: Math.random(), on: false, stacked});
+  });
+}
+let raf;
+function tick(ts) {
+  paths.forEach((p, i) => { if (!p.on) return;
+    p.t = (p.t + 0.012 + i*0.0006) % 1.4; const k = p.t - .2;
+    const lerp = (a,b,t) => a + (b-a)*t;
+    const g = p.grad;
+    if (p.stacked) { g.setAttribute("x1", p.x1); g.setAttribute("x2", p.x2); g.setAttribute("y1", lerp(p.y1, p.y2, k-.15)); g.setAttribute("y2", lerp(p.y1, p.y2, k+.15)); }
+    else { g.setAttribute("y1", p.y1); g.setAttribute("y2", p.y2); g.setAttribute("x1", lerp(p.x1, p.x2, k-.15)); g.setAttribute("x2", lerp(p.x1, p.x2, k+.15)); }
+  });
+  raf = requestAnimationFrame(tick);
+}
+const setBeam = (i, on) => { const p = paths[i]; if (!p) return; p.on = on; p.glow.style.opacity = on ? 1 : 0; };
+const ro = new ResizeObserver(() => { const st = paths.map(p => p.on); drawBeams(); st.forEach((o,i) => setBeam(i, o)); });
+ro.observe(diagram);
+drawBeams(); if (!RED) raf = requestAnimationFrame(tick);
+document.addEventListener("visibilitychange", () => { if (document.hidden) cancelAnimationFrame(raf); else if (!RED) raf = requestAnimationFrame(tick); });
+
+/* The story: question in, beams light, answer generates with citations, then a refusal */
+const ans = $("#ans"), refuse = $("#refuse");
+const SENT = [["You accepted Duval's kitchen quote on 14 March, in a voice memo after the site visit.", 0], ["The signed total is €8,420, worktop included.", 1], ["Paul asked to move the start date to 2 May.", 2]];
+let runId = 0;
+async function story() {
+  const id = ++runId;
+  ans.innerHTML = ""; refuse.classList.remove("on"); core.classList.remove("refused");
+  paths.forEach((p,i) => setBeam(i, false)); nodes.forEach(n => n.classList.remove("lit","dim"));
+  await wait(900); if (id !== runId) return;
+  core.classList.add("thinking");
+  [0,1,2,3,4].forEach((i,k) => setTimeout(() => id === runId && setBeam(i, true), k*120));
+  await wait(1400); if (id !== runId) return;
+  [3,4].forEach(i => { setBeam(i, false); nodes[i].classList.add("dim"); });
+  setBeam(5, true); core.classList.remove("thinking");
+  for (const [s, src] of SENT) {
+    const words = s.split(" "), last = words.pop();
+    const span = document.createElement("span");
+    span.innerHTML = words.map(w => `<span class="w">${w}</span> `).join("") + `<span class="nw"><span class="w">${last}</span><button class="cite" type="button" data-src="${src}" aria-label="Source ${src+1}">${src+1}</button></span> `;
+    ans.appendChild(span);
+    const ws = span.querySelectorAll(".w");
+    for (const w of ws) { if (id !== runId) return; w.classList.add("on"); await wait(55); }
+    span.querySelector(".cite").classList.add("on"); flash(src);
+    await wait(260);
+  }
+  await wait(900); if (id !== runId) return;
+  paths.forEach((p,i) => setBeam(i, false)); core.classList.add("thinking");
+  await wait(1100); if (id !== runId) return;
+  core.classList.remove("thinking"); core.classList.add("refused"); refuse.classList.add("on");
+  nodes.forEach(n => n.classList.remove("dim"));
+}
+function flash(i) { nodes[i].classList.add("lit"); setTimeout(() => nodes[i].classList.remove("lit"), 900); }
+/* hovering a citation lights the exact wire it travelled on */
+ans.addEventListener("pointerover", e => { const c = e.target.closest(".cite"); if (!c) return; const i = +c.dataset.src;
+  nodes.forEach((n,k) => { n.classList.toggle("lit", k === i); n.classList.toggle("dim", k !== i); });
+  paths.forEach((p,k) => setBeam(k, k === i || k === 5)); c.classList.add("hot"); });
+ans.addEventListener("pointerout", e => { const c = e.target.closest(".cite"); if (!c) return; c.classList.remove("hot"); nodes.forEach(n => n.classList.remove("lit","dim")); paths.forEach((p,k) => setBeam(k, false)); });
+ans.addEventListener("focusin", e => e.target.closest(".cite") && e.target.dispatchEvent(new PointerEvent("pointerover", {bubbles:true})));
+ans.addEventListener("focusout", e => e.target.closest(".cite") && e.target.dispatchEvent(new PointerEvent("pointerout", {bubbles:true})));
+$("#replay").addEventListener("click", story);
+
+
+/* Marquee of things you can drop in */
+const ICO = {mic:"i-mic", pdf:"i-pdf", mail:"i-mail", img:"i-img", note:"i-note"};
+const R1 = [["mic","Voice memo","2:14"],["pdf","Lease contract","12 pages"],["mail","Re: invoice","Email"],["img","Whiteboard photo","HEIC"],["note","Meeting notes","Markdown"],["pdf","Tax return 2025","PDF"],["mic","Call with Sam","18 min"]];
+const R2 = [["img","Receipt, pharmacy","JPG"],["mail","Flight confirmation","Email"],["note","Book ideas","TXT"],["pdf","Warranty, washing machine","PDF"],["mic","Voice note in the car","0:48"],["img","Screenshot, error log","PNG"],["note","Recipe from Gran","DOCX"]];
+const chips = r => r.map(([k,n,m]) => `<span class="chip"><svg><use href="#${ICO[k]}"/></svg>${n}<span class="mono">${m}</span></span>`).join("");
+$$(".marquee").forEach((mq, i) => { const html = chips(i ? R2 : R1); mq.querySelectorAll(".track").forEach(t => t.innerHTML = html); });
+
+/* Magic card: cursor spotlight */
+$$(".mc").forEach(c => c.addEventListener("pointermove", e => { const r = c.getBoundingClientRect(); c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px"); }));
+$$(".mc").forEach(c => c.addEventListener("pointerleave", () => { c.style.setProperty("--mx","-400px"); c.style.setProperty("--my","-400px"); }));
+
+/* Number ticker: counts down to zero (Magic UI NumberTicker, spring-like) */
+const tk = $("#ticker");
+new IntersectionObserver((es,o) => { if (!es[0].isIntersecting) return; o.disconnect(); if (RED) return; const from = 2814, t0 = performance.now(), dur = 1600;
+  const step = t => { const p = Math.min(1, (t - t0)/dur), e = 1 - Math.pow(1-p, 4); tk.textContent = Math.round(from*(1-e)).toLocaleString("en-US"); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step); }, {threshold:.5}).observe(tk);
+
+/* Only one "Join" button on screen: the nav one appears when the hero one scrolls away */
+const navCta = $("#navCta");
+new IntersectionObserver(([e]) => { const show = !e.isIntersecting && e.boundingClientRect.top < 0; navCta.classList.toggle("show", show); navCta.inert = !show; }).observe($("#heroCta"));
+
+/* Mini graph: hub appears, people/places/files appear, links draw, then pulses flow into the hub */
+const mini = $("#mini");
+new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); mini.classList.add("on"); if (RED) return;
+  const g = $("#pulses"), spokes = [["58,30","150,75"],["242,30","150,75"],["58,120","150,75"],["242,120","150,75"]];
+  spokes.forEach(([a, b], i) => { const c = document.createElementNS(NS, "circle"); c.setAttribute("r", "3"); c.setAttribute("class", "pl"); c.setAttribute("opacity", "0");
+    c.innerHTML = `<animateMotion dur="2.8s" repeatCount="indefinite" begin="indefinite" path="M${a}L${b}" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .55 1"/><animate attributeName="opacity" dur="2.8s" repeatCount="indefinite" begin="indefinite" values="0;1;1;0" keyTimes="0;.2;.7;1"/>`;
+    g.appendChild(c); setTimeout(() => c.querySelectorAll("animate,animateMotion").forEach(a => a.beginElement()), 1500 + i*700); });
+}, {threshold:.5}).observe(mini);
+
+/* Hero compare stage: the line follows the mouse (no click), touch drags it */
+const stage = $("#stage"), handle = $("#handle");
+let pos = 50, dragging = false;
+const setPosPct = p => { pos = Math.max(0, Math.min(100, p)); stage.style.setProperty("--pos", pos + "%"); handle.setAttribute("aria-valuenow", Math.round(pos)); };
+const fromX = x => { const r = stage.getBoundingClientRect(); setPosPct((x - r.left) / r.width * 100); };
+const used = () => handle.classList.add("used");
+if (!matchMedia("(hover:hover)").matches) { $("#dragme").textContent = "Drag"; $("#stagecap").textContent = "Drag the line: a typical notes app on the left, Ka on the right."; }
+stage.addEventListener("pointermove", e => { if (e.pointerType === "mouse" || dragging) { fromX(e.clientX); used(); } });
+stage.addEventListener("pointerdown", e => { if (e.pointerType === "mouse") return; dragging = true; fromX(e.clientX); used(); });
+["pointerup", "pointercancel", "pointerleave"].forEach(t => stage.addEventListener(t, e => { if (e.pointerType !== "mouse") dragging = false; }));
+handle.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { setPosPct(pos - 5); used(); } if (e.key === "ArrowRight") { setPosPct(pos + 5); used(); } });
+let introDone = false;
+new IntersectionObserver((es, o) => { if (!es[0].isIntersecting || introDone) return; introDone = true; o.disconnect(); story(); }, {threshold:.35}).observe(stage);
+
+
+/* Meteors */
+const fin = $("#final");
+for (let i = 0; i < 18; i++) { const m = document.createElement("span"); m.className = "meteor"; m.style.left = Math.floor(Math.random()*110 - 5) + "%"; m.style.animationDelay = (Math.random()*4).toFixed(2) + "s"; m.style.animationDuration = (3 + Math.random()*6).toFixed(2) + "s"; fin.prepend(m); }
+
+/* Video placeholder */
+$(".playb").addEventListener("click", () => { $("#vcap").textContent = "The demo is being recorded. Join the beta to see it first."; });
+
+/* Animated theme toggler (Magic UI): circular reveal from the button via View Transitions */
+const tt = $("#tt");
+const syncIcon = t => tt.querySelector("use").setAttribute("href", t === "dark" ? "#i-sun" : "#i-moon");
+syncIcon(Ka.theme());
+tt.addEventListener("click", async () => {
+  const next = Ka.theme() === "dark" ? "light" : "dark";
+  if (!document.startViewTransition || RED) { Ka.setTheme(next); syncIcon(next); return; }
+  const r = tt.getBoundingClientRect(), x = r.left + r.width/2, y = r.top + r.height/2;
+  const rad = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  await document.startViewTransition(() => { Ka.setTheme(next); syncIcon(next); }).ready;
+  document.documentElement.animate({clipPath:[`circle(0px at ${x}px ${y}px)`, `circle(${rad}px at ${x}px ${y}px)`]}, {duration:600, easing:"cubic-bezier(.16,1,.3,1)", pseudoElement:"::view-transition-new(root)"});
+});
+}
+</script>
+</body>
+</html>
