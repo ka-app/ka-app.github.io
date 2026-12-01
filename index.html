@@ -321,7 +321,7 @@ dialog h3{font-size:24px;letter-spacing:-.03em}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 
 @media(max-width:900px){.app .body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}.app .side{display:none}.app .rp{border-left:0;border-top:1px solid var(--pkl)}.app .tab:not(.on){display:none}.ctag{top:14px;right:16px}.diagram{grid-template-columns:minmax(0,1fr);gap:28px}.files{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));justify-items:stretch}.core{margin:0 auto}.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.b1,.b3{grid-column:span 2}.b4,.b5{grid-column:span 1}.join .grid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.nav a.l{display:none}.node{white-space:nowrap;overflow:hidden;padding-right:10px}.bento{grid-template-columns:minmax(0,1fr)}.b1,.b3,.b4,.b5{grid-column:span 1}.files{grid-template-columns:repeat(2,minmax(0,1fr))}.node{font-size:12px}}
+@media(max-width:640px){.nav a.l{display:none}.node{white-space:nowrap;overflow:hidden;padding-right:10px}.bento{grid-template-columns:minmax(0,1fr)}.b1,.b3,.b4,.b5{grid-column:span 1}.files{grid-template-columns:repeat(2,minmax(0,1fr))}.node{font-size:12px}.node[data-n="4"]{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.word,.fade{opacity:1;filter:none;transform:none}}
 
 /* ---- v3: React Bits backgrounds + motion ---- */
@@ -708,7 +708,7 @@ function drawBeams() {
   const targets = nodes.map(n => [n, stacked ? "b" : "r", core, stacked ? "t" : "l"]).concat([[core, stacked ? "b" : "r", card, stacked ? "t" : "l"]]);
   targets.forEach(([a, sa, b, sb], i) => {
     const [x1,y1] = center(a, sa), [x2,y2] = center(b, sb);
-    const d = stacked ? `M${x1},${y1} C${x1},${(y1+y2)/2} ${x2},${(y1+y2)/2} ${x2},${y2}` : `M${x1},${y1} C${(x1+x2)/2},${y1} ${(x1+x2)/2},${y2} ${x2},${y2}`;
+    const d = !a.getClientRects().length ? "M0,0" : stacked ? `M${x1},${y1} C${x1},${(y1+y2)/2} ${x2},${(y1+y2)/2} ${x2},${y2}` : `M${x1},${y1} C${(x1+x2)/2},${y1} ${(x1+x2)/2},${y2} ${x2},${y2}`;
     const base = document.createElementNS(NS, "path"); base.setAttribute("d", d); base.setAttribute("fill","none"); base.setAttribute("stroke","var(--beam-idle)"); base.setAttribute("stroke-width","2");
     const glow = document.createElementNS(NS, "path"); glow.setAttribute("d", d); glow.setAttribute("fill","none"); glow.setAttribute("stroke",`url(#bg${i})`); glow.setAttribute("stroke-width","2.5"); glow.setAttribute("stroke-linecap","round"); glow.style.opacity = 0; glow.style.transition = "opacity .3s";
     svg.append(base, glow);
@@ -743,7 +743,7 @@ async function story() {
   ans.innerHTML = ""; refuse.classList.remove("on"); core.classList.remove("refused"); status("Waiting for a question");
   paths.forEach((p,i) => setBeam(i, false)); nodes.forEach(n => n.classList.remove("lit","dim"));
   await wait(900); if (id !== runId) return;
-  core.classList.add("thinking"); status("Searching 5 files");
+  core.classList.add("thinking"); status(`Searching ${nodes.filter(n => n.getClientRects().length).length} files`);
   [0,1,2,3,4].forEach((i,k) => setTimeout(() => id === runId && setBeam(i, true), k*120));
   await wait(1400); if (id !== runId) return;
   [3,4].forEach(i => { setBeam(i, false); nodes[i].classList.add("dim"); });
