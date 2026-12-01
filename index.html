@@ -304,9 +304,12 @@ dialog[open]{animation:pop .35s cubic-bezier(.16,1,.3,1)}
 dialog form{padding:28px}
 dialog .x{top:14px;right:14px}
 dialog.pop[open]{animation:pop .4s cubic-bezier(.16,1,.3,1)}
-dialog.closing{animation:pop-out .13s cubic-bezier(.2,0,0,1) forwards}
-dialog.closing::backdrop{opacity:0;transition:opacity .13s}
-@keyframes pop-out{to{opacity:0;transform:scale(.98)}}
+dialog.closing[open]{animation:pop-out .24s cubic-bezier(.4,0,.2,1) forwards}
+dialog[open]::backdrop{animation:bd-in .3s ease-out}
+dialog.closing[open]::backdrop{animation:bd-out .24s ease-in forwards}
+@keyframes bd-in{from{opacity:0}}
+@keyframes bd-out{to{opacity:0}}
+@keyframes pop-out{from{opacity:1;transform:none}to{opacity:0;transform:translateY(10px) scale(.97)}}
 dialog h3{font-size:24px;letter-spacing:-.03em}
 .x{position:absolute;top:0;right:0;width:36px;height:36px;border-radius:10px;border:0;background:none;color:var(--muted);cursor:pointer;display:grid;place-items:center}
 .x:hover{background:var(--line);color:var(--fg)}
@@ -331,7 +334,7 @@ section[id]{scroll-margin-top:88px}
 html:not(.nogl) .dots,html:not(.nogl) .spot{display:none}
 /* orb: a halo behind the headline */
 [data-bg=orb] .hero-bg{top:-40px;height:min(760px,92svh)}
-@media(min-width:700px){[data-bg=orb] .hero{padding-top:calc(150px + env(safe-area-inset-top,0px))}[data-bg=orb] .hero-bg{top:14px}[data-bg=orb] .stage{margin-top:104px}}
+@media(min-width:700px){[data-bg=orb] .hero{padding-top:calc(186px + env(safe-area-inset-top,0px))}[data-bg=orb] .hero-bg{top:50px}[data-bg=orb] .stage{margin-top:104px}}
 /* ascii: a horizon of glyphs, faded into the page */
 [data-bg=ascii] .hero-bg{height:min(900px,100svh);-webkit-mask-image:linear-gradient(#000 45%,transparent 92%);mask-image:linear-gradient(#000 45%,transparent 92%);opacity:.9}
 [data-bg=ascii] .hero .head::before{content:"";position:absolute;inset:-60px -120px;z-index:-1;background:radial-gradient(closest-side,color-mix(in oklab,var(--bg) 88%,transparent),color-mix(in oklab,var(--bg) 40%,transparent) 70%,transparent)}
@@ -793,7 +796,7 @@ new IntersectionObserver((es,o) => { if (!es[0].isIntersecting) return; o.discon
 
 /* "Get early access" opens a small pop-up instead of scrolling to the bottom */
 const bdlg = $("#beta-dialog");
-const closeBeta = () => { if (!bdlg.open) return; if (RED) { bdlg.close(); return; } bdlg.classList.add("closing"); setTimeout(() => { bdlg.classList.remove("closing"); bdlg.close(); }, 130); };
+const closeBeta = () => { if (!bdlg.open) return; if (RED) { bdlg.close(); return; } bdlg.classList.add("closing"); setTimeout(() => { bdlg.close(); bdlg.classList.remove("closing"); }, 230); };
 $$("[data-beta]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); bdlg.showModal(); setTimeout(() => $("#beta-pop-email").focus(), 60); window.Ka && Ka.track("beta-popup-open"); }));
 $$("[data-close-beta]").forEach(b => b.addEventListener("click", closeBeta));
 bdlg.addEventListener("click", e => { if (e.target === bdlg) closeBeta(); });
@@ -851,6 +854,7 @@ const GHOME = innerWidth < 560
 GDATA.nodes.forEach(n => { [n.hx, n.hy] = GHOME[n.id]; n.x = n.hx; n.y = n.hy; });
 const loadScript = src => new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
 new IntersectionObserver(async (es, o) => { if (!es[0].isIntersecting) return; o.disconnect();
+  window.__fgDpr = Math.max(2, devicePixelRatio || 1); /* draw the graph at 2x or more, so it stays sharp on 1x and 1.25x screens */
   try { await loadScript("vendor/force-graph.min.js"); } catch (e) { return; }
   /* resolve tokens (they use light-dark()) to plain colours the canvas understands */
   const probe = document.createElement("i"); probe.style.display = "none"; graphEl.appendChild(probe);
@@ -894,9 +898,11 @@ new IntersectionObserver(async (es, o) => { if (!es[0].isIntersecting) return; o
     .onNodeHover(n => { hover = n ? n.id : null; graphEl.style.cursor = n ? "grab" : ""; })
     .onNodeDragEnd(n => { n.fx = undefined; n.fy = undefined; });
   /* every node has a designed place (one layout for wide cards, one for phones) and springs back to it after a drag */
-  g.d3Force("charge").strength(0);
-  g.d3Force("link").strength(0);
-  const home = a => GDATA.nodes.forEach(n => { n.vx += (n.hx - n.x) * .14 * a * 10; n.vy += (n.hy - n.y) * .14 * a * 10; });
+  /* links pull like springs at their designed length, so dragging a node drags its neighbours; a soft pull brings everyone home after */
+  const hd = l => { const a = GHOME[l.source.id || l.source], b = GHOME[l.target.id || l.target]; return Math.hypot(a[0] - b[0], a[1] - b[1]); };
+  g.d3Force("charge").strength(-25);
+  g.d3Force("link").distance(hd).strength(.35);
+  const home = a => GDATA.nodes.forEach(n => { n.vx += (n.hx - n.x) * .22 * a; n.vy += (n.hy - n.y) * .22 * a; });
   home.initialize = () => {};
   g.d3Force("home", home);
   /* fit the whole graph, labels included, with room to spare, never zoomed in */
@@ -913,7 +919,7 @@ new IntersectionObserver(async (es, o) => { if (!es[0].isIntersecting) return; o
   const reveal = () => { if (shown) return; requestAnimationFrame(() => requestAnimationFrame(() => { if (shown) return; if (graphEl.clientWidth < 20 || !fitNow()) { setTimeout(reveal, 50); return; } shown = true; graphEl.classList.add("ready"); })); };
   /* the layout is computed before the first frame (warmup), then shown already fitted; after that drags settle normally */
   g.onEngineTick(reveal);
-  g.onEngineStop(() => { reveal(); g.cooldownTicks(Infinity).cooldownTime(2500); });
+  g.onEngineStop(() => { reveal(); g.cooldownTicks(Infinity).cooldownTime(5000); });
   new ResizeObserver(() => { g.width(graphEl.clientWidth).height(graphEl.clientHeight); if (shown) fitAll(300); }).observe(graphEl);
   g.onNodeDragEnd(n => { n.fx = undefined; n.fy = undefined; setTimeout(() => fitAll(600), 900); });
 }, {rootMargin: "200px"}).observe(graphEl);
