@@ -14,7 +14,7 @@
   if (!hasGL) root.classList.add("nogl");
   var PROPS = {
     orb: function (t) { return t === "dark"
-      ? { colors: ["#60A5FA", "#1E3A8A", "#0B1A44"], backgroundColor: "#09090B", clickPulse: false, size: innerWidth < 700 ? 1.5 : 1.05, glow: 1.2, hoverIntensity: 1.2 }
+      ? { colors: ["#60A5FA", "#1E3A8A", "#0B1A44"], backgroundColor: "#09090B", clickPulse: false, size: innerWidth < 700 ? 1.5 : 0.97, glow: 1.2, hoverIntensity: 1.2 }
       : { colors: ["#60A5FA", "#1D4ED8", "#FFFFFF"], backgroundColor: "#FFFFFF", size: innerWidth < 700 ? 1.5 : 1.05, glow: 0.6, bleed: 0.2, highlight: 0.5, hoverIntensity: 1.2 }; },
     ascii: function (t) { return t === "dark"
       ? { colors: ["#0B1A44", "#1E3A8A", "#60A5FA", "#A5C8FF"], shape: "horizon", cellSize: 16, density: 0.75, glyphOpacity: 0.7, gradientOpacity: 0.85, flow: 0.4, clickEffect: "wave" }

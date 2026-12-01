@@ -3,8 +3,9 @@
 (function () {
   // Form service: Formspree endpoint, e.g. "https://formspree.io/f/abcdwxyz"
   var FORM_ENDPOINT = "https://formspree.io/f/xvkaekaz";
-  // Optional cookie-free click counter, e.g. "https://coffre.goatcounter.com/count"
-  var GOATCOUNTER = "";
+  // Cookie-free visit counter (GoatCounter). Visits with ?ref=hn, ?ref=reddit… show up per source in its dashboard.
+  // Set it to "https://<your-code>.goatcounter.com/count" once the GoatCounter site exists.
+  var GOATCOUNTER = "https://lorenzo1208.goatcounter.com/count";
 
   var root = document.documentElement;
   var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -56,7 +57,8 @@
       return true;
     }
     if (!FORM_ENDPOINT) return Promise.resolve(done(MSG.preview));
-    var body = Object.assign({ email: email, intent: intent, ref: ref, _subject: "Ka: " + intent }, extra || {});
+    var os = form.querySelector("input[name=os]:checked");
+    var body = Object.assign({ email: email, intent: intent, ref: ref, os: os ? os.value : "", _subject: "Ka: " + intent }, extra || {});
     return fetch(FORM_ENDPOINT, { method: "POST", headers: { "Accept": "application/json", "Content-Type": "application/json" }, body: JSON.stringify(body) })
       .then(function (r) { if (!r.ok) throw 0; form.querySelectorAll("input,button[type=submit]").forEach(function (i) { i.disabled = true; }); track(intent + "-signup"); return done(MSG[intent]); })
       .catch(function () { err.textContent = MSG.fail; err.hidden = false; return false; });
