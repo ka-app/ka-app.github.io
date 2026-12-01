@@ -1,16 +1,30 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bg="orb" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ka: every answer cites its source</title>
+<title>Ka · Private AI second brain that runs offline, on your computer</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2360A5FA'/%3E%3Cstop offset='1' stop-color='%231E3A8A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='40' height='40' rx='12' fill='url(%23g)'/%3E%3Cpath d='M14 13v17a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4V13M14 13h3.4M34 13h-3.4' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta property="og:title" content="Ka: every answer cites its source. Or it says nothing.">
-<meta property="og:description" content="A private second brain that runs on your computer. Every sentence points to the file it came from.">
+<meta property="og:description" content="A private AI second brain that runs entirely on your computer. No cloud AI, no account, works offline. Every sentence points to the file it came from.">
 <meta property="og:image" content="https://ka-app.github.io/media/og.jpg">
 <meta property="og:url" content="https://ka-app.github.io/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Ka is a private second brain that runs on your computer. Every sentence of every answer cites its source, or it says nothing.">
+<meta name="twitter:title" content="Ka · Private AI second brain that runs offline, on your computer">
+<meta name="twitter:description" content="Ka is a private AI second brain that runs entirely on your computer. No cloud AI, no account, works offline: your notes are never sent to an AI company. Every sentence of every answer cites the file it came from, or Ka says nothing.">
+<meta name="twitter:image" content="https://ka-app.github.io/media/og.jpg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ka">
+<meta property="og:locale" content="en_US">
+<link rel="canonical" href="https://ka-app.github.io/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#09090B">
+<link rel="apple-touch-icon" href="media/icon-180.png">
+<link rel="preload" as="script" href="kabg.js">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Ka", "url": "https://ka-app.github.io/", "applicationCategory": "ProductivityApplication", "applicationSubCategory": "Offline AI note-taking", "featureList": "Runs fully offline; no cloud AI; no account; no telemetry; cites a source for every sentence; refuses when there is no source", "operatingSystem": "macOS (Apple Silicon), Windows", "description": "Ka is a private AI second brain that runs entirely on your computer. No cloud AI, no account, works offline: your notes are never sent to an AI company. Every sentence of every answer cites the file it came from, or Ka says nothing.", "image": "https://ka-app.github.io/media/og.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free during the beta"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happens when it doesn't know?", "acceptedAnswer": {"@type": "Answer", "text": "It says so. If no file in your vault supports a sentence, that sentence is not written. You get \"no source for this\" instead of a confident guess."}}, {"@type": "Question", "name": "Does Ka send my notes to an online AI?", "acceptedAnswer": {"@type": "Answer", "text": "No. Ka does not use a cloud AI service. It runs its own small language model directly on your computer, so your notes, voice memos and files are never uploaded to an AI company. It works the same with Wi-Fi off."}}, {"@type": "Question", "name": "Does anything leave my computer?", "acceptedAnswer": {"@type": "Answer", "text": "No. There is no server to send to. The model, the index and your files all live on your disk."}}, {"@type": "Question", "name": "What hardware do I need?", "acceptedAnswer": {"@type": "Answer", "text": "A Mac with Apple Silicon or a recent Windows PC. The model is small on purpose so it runs on an ordinary laptop."}}, {"@type": "Question", "name": "When is the beta?", "acceptedAnswer": {"@type": "Answer", "text": "Invites go out in small batches. Founding members get theirs first."}}]}</script>
+
+<meta name="description" content="Ka is a private AI second brain that runs entirely on your computer. No cloud AI, no account, works offline: your notes are never sent to an AI company. Every sentence of every answer cites the file it came from, or Ka says nothing.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&family=Noto+Sans+Egyptian+Hieroglyphs&text=%F0%93%82%93&display=swap" rel="stylesheet">
@@ -21,7 +35,7 @@
    FIRST VIEWPORT: centred headline (2 lines) and two actions; below it the full-width beam diagram: five file nodes left, Ka core centre, answer card right.
    FORM: Magic UI (MIT) + Aceternity UI patterns, rebuilt in vanilla. Pinned by the user.
    FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md */
-:root{color-scheme:light dark;
+:root{color-scheme:dark;
 --bg:light-dark(#FFFFFF,#09090B);--bg2:light-dark(#FAFAFA,#0C0C0F);--card:light-dark(#FFFFFF,#111114);--fg:light-dark(#09090B,#FAFAFA);--muted:light-dark(#62626B,#A1A1AA);
 --line:light-dark(#E4E4E7,rgba(255,255,255,.09));--line2:light-dark(#D4D4D8,rgba(255,255,255,.16));--dot:light-dark(rgba(9,9,11,.16),rgba(255,255,255,.14));
 --from:#60A5FA;--to:#1E3A8A;--acc:light-dark(#1D4ED8,#7FA6F8);--beam-idle:light-dark(rgba(9,9,11,.10),rgba(255,255,255,.10));
@@ -98,6 +112,8 @@ section{padding-block:clamp(72px,10vw,140px);position:relative}
 .node.dim{opacity:.35}
 .core{position:relative;z-index:1;width:112px;height:112px;border-radius:28px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;box-shadow:0 0 60px -10px var(--glow)}
 .core svg{width:48px;height:48px}
+.cstat{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);white-space:nowrap;font:500 12px "Geist Mono",monospace;color:var(--muted);transition:opacity .25s}
+.cstat.swap{opacity:0}
 .core.thinking{animation:pulse 1.2s ease-in-out infinite}
 .core.refused{box-shadow:0 0 0 1px color-mix(in oklab,var(--no) 35%,transparent),0 0 40px -16px color-mix(in oklab,var(--no) 45%,transparent)}
 @keyframes pulse{50%{box-shadow:0 0 80px 0 var(--glow)}}
@@ -142,13 +158,12 @@ section{padding-block:clamp(72px,10vw,140px);position:relative}
 .mc:hover>.in::before{opacity:1}
 .mc .txt{position:relative;margin-top:auto}
 .mc .txt p{color:var(--muted);font-size:15px;margin-top:6px}
-.b1{grid-column:span 4}.b3{grid-column:span 2}.b4{grid-column:span 3}.b5{grid-column:span 3}
+.b1{grid-column:span 3}.b3{grid-column:span 3}.b4{grid-column:span 3}.b5{grid-column:span 3}
 .ticker{font:600 clamp(64px,9vw,120px)/1 Geist,sans-serif;letter-spacing:-.06em;position:relative}
-.retro{position:absolute;inset:0;overflow:hidden;perspective:200px;opacity:.5;pointer-events:none}
-.retro>div{position:absolute;inset:0;transform:rotateX(65deg)}
-.retro>div>i{position:absolute;inset:0 -300% 0;margin-left:-50%;height:300vh;width:600vw;transform-origin:100% 0 0;background-image:linear-gradient(to right,var(--line2) 1px,transparent 0),linear-gradient(to bottom,var(--line2) 1px,transparent 0);background-size:48px 48px;animation:grid 15s linear infinite}
+.retro{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.retro canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .retro::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--card) 5%,transparent 90%)}
-@keyframes grid{0%{transform:translateY(-50%)}100%{transform:translateY(0)}}
+@keyframes grid{from{transform:translate3d(0,-48px,0)}to{transform:translate3d(0,0,0)}}
 .log{position:relative;font:12px/1.9 "Geist Mono",monospace;color:var(--muted)}
 .log b{color:var(--fg);font-weight:500}
 .tree{position:relative;font:13px/2 "Geist Mono",monospace;color:var(--muted)}
@@ -158,17 +173,13 @@ section{padding-block:clamp(72px,10vw,140px);position:relative}
 .whyka p{font-size:clamp(18px,2vw,22px);color:var(--muted);max-width:560px;margin:16px auto 0;text-wrap:balance}
 .hcta .whyl{font-size:13px;color:var(--muted);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
 .hcta .whyl:hover{color:var(--fg)}
-.mini{position:relative;height:150px}
-.mini svg{width:100%;height:100%;overflow:visible}
-.mini .nd rect{fill:var(--card);stroke:var(--line2)}
-.mini .nd text{fill:var(--fg);font-family:Geist,sans-serif}
-.mini .nd .hub rect{fill:url(#g-brand);stroke:none}
-.mini .nd .hub text{fill:#fff}
-.mini .nd>g{opacity:0;transform:scale(.85);transform-box:fill-box;transform-origin:center;transition:opacity .5s cubic-bezier(.16,1,.3,1) calc(var(--k,0)*.12s),transform .6s cubic-bezier(.16,1,.3,1) calc(var(--k,0)*.12s)}
-.mini .ed path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .8s cubic-bezier(.65,0,.35,1) calc(.5s + var(--k,0)*.1s)}
-.mini.on .nd>g{opacity:1;transform:none}
-.mini.on .ed path{stroke-dashoffset:0}
-.mini .pl{fill:var(--acc)}
+.graph{position:relative;height:250px;margin:-8px -8px 0;border-radius:14px;overflow:hidden;cursor:grab;touch-action:pan-y}
+.graph:active{cursor:grabbing}
+@media(max-width:560px){.graph{height:330px}}
+.graph canvas{display:block}
+.graph .force-graph-container{opacity:0;transition:opacity .5s ease}
+.graph.ready .force-graph-container{opacity:1}
+.graph .force-graph-container .graph-tooltip{display:none}
 .os{display:flex;gap:10px;position:relative}
 .os span{padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-size:13px}
 
@@ -268,6 +279,7 @@ summary::-webkit-details-marker{display:none}
 summary svg{width:18px;height:18px;flex:none;transition:transform .3s cubic-bezier(.16,1,.3,1);color:var(--muted)}
 details[open] summary svg{transform:rotate(45deg)}
 details p{color:var(--muted);margin-top:10px;max-width:62ch}
+details .dc{overflow:hidden}
 
 /* final cta with meteors */
 .final{overflow:hidden;text-align:center;border-top:1px solid var(--line)}
@@ -275,13 +287,18 @@ details p{color:var(--muted);margin-top:10px;max-width:62ch}
 .meteor::after{content:"";position:absolute;top:50%;transform:translateY(-50%);width:60px;height:1px;background:linear-gradient(90deg,var(--muted),transparent)}
 @keyframes meteor{0%{transform:rotate(215deg) translateX(0);opacity:1}70%{opacity:1}100%{transform:rotate(215deg) translateX(-700px);opacity:0}}
 footer{padding-block:32px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:center;text-align:center;gap:8px 24px}
 
 dialog{border:1px solid var(--line);padding:0;border-radius:24px;background:var(--card);color:var(--fg);width:min(460px,calc(100vw - 32px));overflow:hidden}
 dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
 dialog[open]{animation:pop .35s cubic-bezier(.16,1,.3,1)}
 @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}}
 dialog form{padding:28px}
+dialog .x{top:14px;right:14px}
+dialog.pop[open]{animation:pop .4s cubic-bezier(.16,1,.3,1)}
+dialog.closing{animation:pop-out .22s cubic-bezier(.4,0,1,1) forwards}
+dialog.closing::backdrop{opacity:0;transition:opacity .22s}
+@keyframes pop-out{to{opacity:0;transform:translateY(8px) scale(.97)}}
 dialog h3{font-size:24px;letter-spacing:-.03em}
 .x{position:absolute;top:0;right:0;width:36px;height:36px;border-radius:10px;border:0;background:none;color:var(--muted);cursor:pointer;display:grid;place-items:center}
 .x:hover{background:var(--line);color:var(--fg)}
@@ -295,6 +312,86 @@ dialog h3{font-size:24px;letter-spacing:-.03em}
 @media(max-width:900px){.app .body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}.app .side{display:none}.app .rp{border-left:0;border-top:1px solid var(--pkl)}.app .tab:not(.on){display:none}.ctag{top:14px;right:16px}.diagram{grid-template-columns:minmax(0,1fr);gap:28px}.files{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));justify-items:stretch}.core{margin:0 auto}.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.b1,.b3{grid-column:span 2}.b4,.b5{grid-column:span 1}.join .grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.nav a.l{display:none}.node{white-space:nowrap;overflow:hidden;padding-right:10px}.bento{grid-template-columns:minmax(0,1fr)}.b1,.b3,.b4,.b5{grid-column:span 1}.files{grid-template-columns:repeat(2,minmax(0,1fr))}.node{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.word,.fade{opacity:1;filter:none;transform:none}}
+
+/* ---- v3: React Bits backgrounds + motion ---- */
+section[id]{scroll-margin-top:88px}
+.hero .wrap{position:relative;z-index:1}
+.hero-bg{position:absolute;left:0;right:0;top:0;height:min(860px,100svh);z-index:0;pointer-events:none}
+.hero-bg>div{position:relative;width:100%;height:100%;overflow:hidden}
+.hero-bg canvas,.page-bg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.page-bg{display:none}
+html:not(.nogl) .dots,html:not(.nogl) .spot{display:none}
+/* orb: a halo behind the headline */
+[data-bg=orb] .hero-bg{top:-40px;height:min(760px,92svh)}
+/* ascii: a horizon of glyphs, faded into the page */
+[data-bg=ascii] .hero-bg{height:min(900px,100svh);-webkit-mask-image:linear-gradient(#000 45%,transparent 92%);mask-image:linear-gradient(#000 45%,transparent 92%);opacity:.9}
+[data-bg=ascii] .hero .head::before{content:"";position:absolute;inset:-60px -120px;z-index:-1;background:radial-gradient(closest-side,color-mix(in oklab,var(--bg) 88%,transparent),color-mix(in oklab,var(--bg) 40%,transparent) 70%,transparent)}
+/* dots: one living grid behind the whole page */
+[data-bg=dots] .page-bg{display:block;position:fixed;inset:0;z-index:0}
+[data-bg=dots] .page-bg>div{width:100%;height:100%}
+[data-bg=dots] main,[data-bg=dots] footer{position:relative;z-index:1}
+[data-bg=dots] .final{background:transparent}
+
+/* nav pulls in toward the centre on scroll */
+.nav{transition:width .6s cubic-bezier(.16,1,.3,1),top .6s cubic-bezier(.16,1,.3,1),background-color .3s,box-shadow .3s}
+.nav.tight{width:min(780px,calc(100% - 24px));top:8px;background:color-mix(in oklab,var(--bg) 86%,transparent);box-shadow:0 12px 32px -16px rgba(0,0,0,.35)}
+
+/* eyebrow with shiny text (React Bits ShinyText) */
+.eyebrow{position:relative;display:inline-flex;margin-bottom:22px;padding:1px;border-radius:999px;overflow:hidden;text-decoration:none;font-size:13px;font-weight:500;background:var(--line)}
+.eb-in{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 12px;border-radius:999px;background:color-mix(in oklab,var(--card) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.eb-in svg{width:15px;height:15px;color:var(--acc);overflow:visible}
+/* the Wi-Fi signal builds up, then a line cuts it: offline, on a loop */
+.wifi path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.wifi circle{fill:currentColor}
+.wifi .w0,.wifi .w1,.wifi .w2,.wifi .w3{opacity:.22;animation:wifi-on 4.2s cubic-bezier(.4,0,.2,1) infinite}
+.wifi .w1{animation-name:wifi-on1}.wifi .w2{animation-name:wifi-on2}.wifi .w3{animation-name:wifi-on3}
+.wifi .ws{stroke-dasharray:1;stroke-dashoffset:1;stroke:var(--fg);animation:wifi-cut 4.2s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes wifi-on{0%,4%{opacity:.22}10%,52%{opacity:1}64%,100%{opacity:.22}}
+@keyframes wifi-on1{0%,10%{opacity:.22}16%,52%{opacity:1}64%,100%{opacity:.22}}
+@keyframes wifi-on2{0%,16%{opacity:.22}22%,52%{opacity:1}64%,100%{opacity:.22}}
+@keyframes wifi-on3{0%,22%{opacity:.22}28%,52%{opacity:1}64%,100%{opacity:.22}}
+@keyframes wifi-cut{0%,40%{stroke-dashoffset:1}54%,88%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
+@media(prefers-reduced-motion:reduce){.wifi *{animation:none!important}.wifi .ws{stroke-dashoffset:0}}
+/* React Bits StarBorder: two soft lights running along the border */
+.sb{position:absolute;z-index:0;width:300%;height:60%;border-radius:50%;opacity:.9;background:radial-gradient(circle,var(--from),transparent 12%)}
+.sb-b{bottom:-14px;right:-250%;animation:sb-b 6s linear infinite alternate}
+.sb-t{top:-14px;left:-250%;animation:sb-t 6s linear infinite alternate}
+@keyframes sb-b{0%{transform:translateX(0);opacity:1}100%{transform:translateX(-100%);opacity:0}}
+@keyframes sb-t{0%{transform:translateX(0);opacity:1}100%{transform:translateX(100%);opacity:0}}
+.shiny{background:linear-gradient(110deg,var(--muted) 35%,var(--fg) 50%,var(--muted) 65%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3.2s linear infinite}
+@keyframes shine{from{background-position:120% 0}to{background-position:-120% 0}}
+.trust{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-size:13.5px;font-weight:500}
+.trust li{display:flex;align-items:center;gap:6px}
+.trust svg{width:14px;height:14px;color:var(--acc)}
+.magnet{transition:transform .35s cubic-bezier(.16,1,.3,1)}
+
+/* section titles, word by word */
+h2.fade .sw{display:inline-block;opacity:0;filter:blur(8px);transform:translateY(.35em);transition:opacity .7s cubic-bezier(.16,1,.3,1) calc(var(--i)*70ms),filter .7s calc(var(--i)*70ms),transform .7s cubic-bezier(.16,1,.3,1) calc(var(--i)*70ms)}
+h2.fade.in .sw{opacity:1;filter:none;transform:none}
+h2.fade{filter:none!important;transform:none!important}
+
+
+/* click sparks */
+.sparks{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:90}
+
+/* founder gift */
+.gift-wrap{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;display:grid;justify-items:end;gap:12px;opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;transition:opacity .45s cubic-bezier(.16,1,.3,1),transform .45s cubic-bezier(.16,1,.3,1)}
+.gift-wrap.show,.gift-wrap.open{opacity:1;transform:none;pointer-events:auto}
+.gift{position:relative;width:56px;height:56px;border-radius:18px;border:1px solid rgba(255,255,255,.18);cursor:pointer;color:#fff;display:grid;place-items:center;background:linear-gradient(135deg,var(--from),var(--to));box-shadow:0 14px 30px -10px color-mix(in oklab,var(--to) 70%,transparent);animation:bob 3.2s ease-in-out infinite}
+.gift svg{width:26px;height:26px}
+.gift::after{content:"";position:absolute;top:-4px;right:-4px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--to)}
+.gift-wrap.open .gift{animation:none}
+.gift:hover svg{animation:wiggle .5s ease}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes wiggle{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+.gift-card{position:relative;width:min(320px,calc(100vw - 32px));padding:20px;border-radius:20px;border:1px solid var(--line2);background:var(--card);box-shadow:0 30px 60px -20px rgba(0,0,0,.45);display:grid;gap:10px;animation:pop .35s cubic-bezier(.16,1,.3,1)}
+.gift-card[hidden]{display:none}
+.gift-card h3{font-size:20px;letter-spacing:-.02em}
+.gift-card .muted{font-size:14px}
+.gift-card .x{top:8px;right:8px}
+.gift-price{display:flex;align-items:baseline;gap:10px}.gift-price b{font-size:34px;letter-spacing:-.04em;line-height:1}.gift-price s{color:var(--muted);font-size:16px}.gift-price span{font:600 12px Geist,sans-serif;padding:3px 8px;border-radius:999px;color:#fff;background:linear-gradient(135deg,var(--from),var(--to))}
+.gift-k{font:500 11px "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--acc)}
+@media(max-width:640px){.eyebrow{font-size:12px}.trust{gap:6px 12px;font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){.sb{display:none}.gift{animation:none}.shiny{animation:none;color:var(--fg)}}
 </style>
 </head>
 <body>
@@ -315,26 +412,29 @@ dialog h3{font-size:24px;letter-spacing:-.03em}
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
   <symbol id="i-lr" viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-off" viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 4.2-2.6M19 12.9a10 10 0 0 0-2.1-1.6M1.9 9.3a15 15 0 0 1 3.6-2.5M22.1 9.3A15 15 0 0 0 11 5.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="20" r="1.3" fill="currentColor"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="logo-ka" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="12" fill="url(#g-brand)"/><path d="M14 13v17a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4V13M14 13h3.4M34 13h-3.4" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
+<div class="page-bg" id="pageBg" aria-hidden="true"></div>
 <nav class="nav" aria-label="Main">
   <a class="brand" href="#top" title="Ka: your double, the part of you that remembers"><svg><use href="#logo-ka"/></svg>Ka</a>
   <a class="l" href="#how">How it works</a><a class="l" href="#privacy">Privacy</a><a class="l" href="#faq">FAQ</a>
-  <button class="tt" type="button" id="tt" aria-label="Switch theme"><svg><use href="#i-moon"/></svg></button>
-  <a class="shimmer navcta" id="navCta" href="#join" inert style="height:38px;padding:0 16px;font-size:14px"><span class="spark"><i></i></span><span class="back"></span>Join the beta<span class="hi"></span></a>
+  <a class="shimmer navcta" id="navCta" href="#join" data-beta inert style="height:38px;padding:0 16px;font-size:14px"><span class="spark"><i></i></span><span class="back"></span>Get early access<span class="hi"></span></a>
 </nav>
 
 <main id="top">
 <section class="hero">
+  <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
   <div class="dots" aria-hidden="true"></div>
   <svg class="spot" viewBox="0 0 3787 2842" fill="none" aria-hidden="true"><g filter="url(#sf)"><ellipse cx="1924.71" cy="273.501" rx="1924.71" ry="273.501" transform="matrix(-0.822377 -0.568943 -0.568943 0.822377 3631.88 2291.09)" fill="var(--to)" fill-opacity=".14"/></g><defs><filter id="sf" x="0.86" y="0.84" width="3785.16" height="2840.26" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="151"/></filter></defs></svg>
   <div class="wrap">
     <div class="head">
+      <a class="eyebrow fade" href="#privacy"><span class="sb sb-b" aria-hidden="true"></span><span class="sb sb-t" aria-hidden="true"></span><span class="eb-in"><svg class="wifi" viewBox="0 0 24 24" aria-hidden="true"><circle class="w0" cx="12" cy="19" r="1.5"/><path class="w1" d="M8.6 15.4a4.8 4.8 0 0 1 6.8 0"/><path class="w2" d="M5.3 12.1a9.5 9.5 0 0 1 13.4 0"/><path class="w3" d="M2 8.8a14 14 0 0 1 20 0"/><path class="ws" pathLength="1" d="M4 4l16 16"/></svg><span class="shiny">Private beta · Runs 100% on your computer</span></span></a>
       <h1 id="h1">Every answer cites its source. Or it says nothing.</h1>
-      <p class="lede fade" id="lede">Ka is a private second brain that runs on your computer. Drop in notes, voice memos, PDFs, photos and emails, unsorted. Ask in plain words. Every sentence points to the file it came from.</p>
-      <div class="hcta fade"><a class="shimmer" id="heroCta" href="#join"><span class="spark"><i></i></span><span class="back"></span>Join the free beta<svg><use href="#i-arrow"/></svg><span class="hi"></span></a><span>Free during the beta. macOS and Windows. <a class="whyl" href="#why">Why &ldquo;Ka&rdquo;?</a></span></div>
+      <p class="lede fade" id="lede">Ka is a second brain with its own AI, and it runs only on your computer. No cloud AI, no account, works offline: your notes are never sent to an AI company. Drop in notes, voice memos, PDFs, photos and emails. Ask anything: every sentence points to the file it came from.</p>
+      <div class="hcta fade"><a class="shimmer magnet" id="heroCta" href="#join" data-beta><span class="spark"><i></i></span><span class="back"></span>Get early access<svg><use href="#i-arrow"/></svg><span class="hi"></span></a><ul class="trust" aria-label="Privacy guarantees"><li><svg><use href="#i-check"/></svg>No cloud AI</li><li><svg><use href="#i-check"/></svg>On-device only</li><li><svg><use href="#i-check"/></svg>Works offline</li><li><svg><use href="#i-check"/></svg>No account</li><li><svg><use href="#i-check"/></svg>No telemetry</li></ul><span>Free during the beta. macOS and Windows. <a class="whyl" href="#why">Why &ldquo;Ka&rdquo;?</a></span></div>
     </div>
 
     <div class="stage fade" id="stage" style="--pos:50%">
@@ -348,11 +448,11 @@ dialog h3{font-size:24px;letter-spacing:-.03em}
           <div class="node" data-n="3"><span class="ico"><svg><use href="#i-img"/></svg></span><span class="mono">IMG_2207.HEIC</span></div>
           <div class="node" data-n="4"><span class="ico"><svg><use href="#i-note"/></svg></span><span class="mono">kitchen-ideas.md</span></div>
         </div>
-        <div class="core" id="core"><svg><use href="#logo-ka"/></svg><span class="bb" style="--s:60px;--d:5s"></span></div>
+        <div class="core" id="core"><svg><use href="#logo-ka"/></svg><span class="bb" style="--s:60px;--d:5s"></span><span class="cstat" id="cstat" aria-live="polite">Waiting for a question</span></div>
         <div class="mc card-mc" id="card"><div class="in answer-card">
           <div class="q"><svg><use href="#i-search"/></svg><b id="qtext">When did I accept the kitchen quote, and for how much?</b></div>
           <p class="ans" id="ans"></p>
-          <div class="refuse" id="refuse"><svg><use href="#i-warn"/></svg><div><b>"Did the plumber already get paid?"</b>No source for this. Nothing in your files mentions it, so I won't guess.</div></div>
+          <div class="refuse" id="refuse"><svg><use href="#i-warn"/></svg><div><b>"Did the plumber already get paid?"</b><span id="nosrc">No source for this.</span> Nothing in your files mentions it, so I won't guess.</div></div>
           <div class="foot"><span>Example vault, names are made up.</span><button class="replay" type="button" id="replay">Replay</button></div>
         </div></div>
       </div>
@@ -423,25 +523,13 @@ dialog h3{font-size:24px;letter-spacing:-.03em}
     <p class="muted fade" style="font-size:18px;margin-top:16px;max-width:520px">Built for people who read the network log before they trust an app.</p>
     <div class="bento">
       <div class="mc b1 fade"><div class="in">
-        <div class="retro" aria-hidden="true"><div><i></i></div></div>
+        <div class="retro" aria-hidden="true"><canvas id="retro"></canvas></div>
         <div class="ticker" id="ticker">0</div>
-        <div class="txt"><h3>Network calls. Zero telemetry.</h3><p>Indexing, transcription and answers run on your computer. No account. Unplug the router and it works the same.</p></div>
+        <div class="txt"><h3>Network calls. Zero telemetry.</h3><p>Indexing, transcription and the AI itself run on your computer. No account. Unplug the router and it works the same.</p></div>
       </div></div>
       <div class="mc b3 fade"><div class="in">
-        <div class="mini" id="mini"><svg viewBox="0 0 300 150" aria-hidden="true">
-          <g class="ed" stroke="var(--line2)" stroke-width="1.4" fill="none">
-            <path pathLength="1" d="M58 30L150 75"/><path pathLength="1" d="M242 30L150 75"/><path pathLength="1" d="M58 120L150 75"/><path pathLength="1" d="M242 120L150 75"/><path pathLength="1" d="M58 30L242 30" style="--k:4"/>
-          </g>
-          <g id="pulses"></g>
-          <g class="nd" font-size="11" text-anchor="middle" dominant-baseline="central">
-            <g style="--k:1"><rect x="18" y="18" width="80" height="24" rx="12"/><text x="58" y="30">Paul Duval</text></g>
-            <g style="--k:2"><rect x="194" y="18" width="96" height="24" rx="12"/><text x="242" y="30">Quote €8,420</text></g>
-            <g style="--k:3"><rect x="22" y="108" width="72" height="24" rx="12"/><text x="58" y="120">Lyon flat</text></g>
-            <g style="--k:4"><rect x="200" y="108" width="84" height="24" rx="12"/><text x="242" y="120">Voice memo</text></g>
-            <g class="hub"><rect x="110" y="61" width="80" height="28" rx="14" fill="url(#g-brand)"/><text x="150" y="75" fill="#fff" font-weight="600">Kitchen</text></g>
-          </g>
-        </svg></div>
-        <div class="txt"><h3>A graph of your life</h3><p>People, projects, places, linked automatically.</p></div>
+        <div class="graph" id="graph" aria-label="Interactive graph: people, places and files linked to a kitchen renovation. Drag the nodes."></div>
+        <div class="txt"><h3>A graph of your life</h3><p>People, projects, places, linked automatically. Drag a node.</p></div>
       </div></div>
       <div class="mc b4 fade"><div class="in">
         <div class="tree"><b>~/Ka</b><br>├ vault.db<br>├ index/<br>└ export/ <span style="color:var(--acc)">.md .json</span></div>
@@ -469,7 +557,7 @@ dialog h3{font-size:24px;letter-spacing:-.03em}
     <div class="video fade" id="video">
       <video id="demo" muted loop playsinline controls preload="none" poster="media/poster-16x9.jpg" aria-label="Demo: Ka indexes files offline, answers with a source for each sentence, then refuses a question it has no source for."></video>
     </div>
-    <p class="vcap fade">Recorded with Wi-Fi off: a question, a cited answer, then a refusal.</p>
+    <p class="vcap fade">A question, a cited answer, then a refusal.</p>
   </div>
 </section>
 
@@ -480,7 +568,7 @@ dialog h3{font-size:24px;letter-spacing:-.03em}
     <div class="grid">
       <div class="mc fade"><div class="in panel-in">
         <form id="beta-form" novalidate>
-          <div><h3 style="font-size:24px;letter-spacing:-.03em">Join the free beta</h3><p class="muted" style="margin-top:6px">One email when your invite is ready. No newsletter.</p></div>
+          <div><h3 style="font-size:24px;letter-spacing:-.03em">Get early access</h3><p class="muted" style="margin-top:6px">One email when your invite is ready. No newsletter.</p></div>
           <div><label class="f" for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required placeholder="you@example.com"></div>
           <fieldset><legend>What would make you trust Ka? <span class="muted" style="font-weight:400">Optional</span></legend>
             <div class="opts">
@@ -492,7 +580,7 @@ dialog h3{font-size:24px;letter-spacing:-.03em}
               <label class="opt"><input type="checkbox" name="trust" value="known-dev"><span>Knowing who builds it</span></label>
             </div>
           </fieldset>
-          <button class="shimmer" type="submit" style="justify-self:start"><span class="spark"><i></i></span><span class="back"></span>Request an invite<span class="hi"></span></button>
+          <button class="btn2" type="submit" style="justify-self:start">Request an invite</button>
           <p class="msg err" data-err hidden></p>
           <p class="msg ok" data-ok hidden></p>
         </form>
@@ -516,10 +604,11 @@ dialog h3{font-size:24px;letter-spacing:-.03em}
   <div class="wrap">
     <h2 class="fade" style="text-align:center">Questions</h2>
     <div class="faq fade">
-      <details><summary>What happens when it doesn't know?<svg><use href="#i-plus"/></svg></summary><p>It says so. If no file in your vault supports a sentence, that sentence is not written. You get "no source for this" instead of a confident guess.</p></details>
-      <details><summary>Does anything leave my computer?<svg><use href="#i-plus"/></svg></summary><p>No. There is no server to send to. The model, the index and your files all live on your disk.</p></details>
-      <details><summary>What hardware do I need?<svg><use href="#i-plus"/></svg></summary><p>A Mac with Apple Silicon or a recent Windows PC. The model is small on purpose so it runs on an ordinary laptop.</p></details>
-      <details><summary>When is the beta?<svg><use href="#i-plus"/></svg></summary><p>Invites go out in small batches. Founding members get theirs first.</p></details>
+      <details><summary>What happens when it doesn't know?<svg><use href="#i-plus"/></svg></summary><div class="dc"><p>It says so. If no file in your vault supports a sentence, that sentence is not written. You get "no source for this" instead of a confident guess.</p></div></details>
+      <details><summary>Does Ka send my notes to an online AI?<svg><use href="#i-plus"/></svg></summary><div class="dc"><p>No. Ka does not use a cloud AI service. It runs its own small language model directly on your computer, so your notes, voice memos and files are never uploaded to an AI company. It works the same with Wi-Fi off.</p></div></details>
+      <details><summary>Does anything leave my computer?<svg><use href="#i-plus"/></svg></summary><div class="dc"><p>No. There is no server to send to. The model, the index and your files all live on your disk.</p></div></details>
+      <details><summary>What hardware do I need?<svg><use href="#i-plus"/></svg></summary><div class="dc"><p>A Mac with Apple Silicon or a recent Windows PC. The model is small on purpose so it runs on an ordinary laptop.</p></div></details>
+      <details><summary>When is the beta?<svg><use href="#i-plus"/></svg></summary><div class="dc"><p>Invites go out in small batches. Founding members get theirs first.</p></div></details>
     </div>
   </div>
 </section>
@@ -528,12 +617,35 @@ dialog h3{font-size:24px;letter-spacing:-.03em}
   <div class="wrap" style="position:relative">
     <h2 class="fade">Your files already know the answer.</h2>
     <p class="muted fade" style="font-size:18px;margin:16px auto 32px;max-width:480px">Ka just shows you where it is.</p>
-    <a class="shimmer fade" href="#join"><span class="spark"><i></i></span><span class="back"></span>Join the free beta<svg><use href="#i-arrow"/></svg><span class="hi"></span></a>
+    <a class="shimmer fade magnet" href="#join" data-beta><span class="spark"><i></i></span><span class="back"></span>Get early access<svg><use href="#i-arrow"/></svg><span class="hi"></span></a>
   </div>
 </section>
 </main>
-<footer><div class="wrap"><span>Ka. Made by an independent developer.</span><span>Demo content is illustrative.</span></div></footer>
+<footer><div class="wrap"><span>Ka. Made by an independent developer.</span></div></footer>
 
+<div class="gift-wrap" id="giftWrap">
+  <div class="gift-card" id="giftCard" role="dialog" aria-labelledby="gift-t" hidden>
+    <button class="x" type="button" data-gift-close aria-label="Hide this offer"><svg><use href="#i-x"/></svg></button>
+    <p class="gift-k">For early birds</p>
+    <h3 id="gift-t">Save $40 on Ka.</h3>
+    <p class="gift-price"><b>$39</b><s>$79</s><span>-50%</span></p>
+    <p class="muted">Founding members pay $39 instead of $79 for the first paid version, and get their invite before everyone else.</p>
+    <button class="shimmer" type="button" data-founder style="height:42px;font-size:14px"><span class="spark"><i></i></span><span class="back"></span>Claim founder pricing, save $40<span class="hi"></span></button>
+  </div>
+  <button class="gift" id="gift" type="button" aria-expanded="false" aria-controls="giftCard" aria-label="Open the founder offer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM3 7h18v4H3zM12 7v14M12 7S10.5 3 8 3.6C6 4 6.5 7 8.5 7M12 7s1.5-4 4-3.4C18 4 17.5 7 15.5 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+<dialog id="beta-dialog" class="pop" aria-labelledby="bd-title">
+  <form id="beta-pop-form" novalidate>
+    <button class="x" type="button" data-close-beta aria-label="Close"><svg><use href="#i-x"/></svg></button>
+    <p class="gift-k">Early access · Free</p>
+    <h3 id="bd-title">Get your invite.</h3>
+    <p class="muted">One email when your invite is ready. No newsletter, no account.</p>
+    <div><label class="f" for="beta-pop-email">Email</label><input type="email" id="beta-pop-email" name="email" autocomplete="email" required placeholder="you@example.com"></div>
+    <button class="shimmer" type="submit"><span class="spark"><i></i></span><span class="back"></span>Request an invite<span class="hi"></span></button>
+    <p class="msg err" data-err hidden></p>
+    <p class="msg ok" data-ok hidden></p>
+  </form>
+</dialog>
 <dialog id="founder-dialog" aria-labelledby="fd-title">
   <form id="founder-form" novalidate>
     <button class="x" type="button" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
@@ -547,6 +659,8 @@ dialog h3{font-size:24px;letter-spacing:-.03em}
 </dialog>
 
 <script src="core.js"></script>
+<script>window.Ka && Ka.setTheme("dark");</script>
+<script src="kabg.js" defer></script>
 <script>
 {
 const RED = window.Ka && Ka.reduced;
@@ -604,16 +718,18 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) cance
 const ans = $("#ans"), refuse = $("#refuse");
 const SENT = [["You accepted Duval's kitchen quote on 14 March, in a voice memo after the site visit.", 0], ["The signed total is €8,420, worktop included.", 1], ["Paul asked to move the start date to 2 May.", 2]];
 let runId = 0;
+const cstat = $("#cstat");
+const status = t => { if (cstat.textContent === t) return; cstat.classList.add("swap"); setTimeout(() => { cstat.textContent = t; cstat.classList.remove("swap"); }, RED ? 0 : 200); };
 async function story() {
   const id = ++runId;
-  ans.innerHTML = ""; refuse.classList.remove("on"); core.classList.remove("refused");
+  ans.innerHTML = ""; refuse.classList.remove("on"); core.classList.remove("refused"); status("Waiting for a question");
   paths.forEach((p,i) => setBeam(i, false)); nodes.forEach(n => n.classList.remove("lit","dim"));
   await wait(900); if (id !== runId) return;
-  core.classList.add("thinking");
+  core.classList.add("thinking"); status("Searching 5 files");
   [0,1,2,3,4].forEach((i,k) => setTimeout(() => id === runId && setBeam(i, true), k*120));
   await wait(1400); if (id !== runId) return;
   [3,4].forEach(i => { setBeam(i, false); nodes[i].classList.add("dim"); });
-  setBeam(5, true); core.classList.remove("thinking");
+  setBeam(5, true); core.classList.remove("thinking"); status("3 sources found · writing");
   for (const [s, src] of SENT) {
     const words = s.split(" "), last = words.pop();
     const span = document.createElement("span");
@@ -625,9 +741,11 @@ async function story() {
     await wait(260);
   }
   await wait(900); if (id !== runId) return;
-  paths.forEach((p,i) => setBeam(i, false)); core.classList.add("thinking");
+  status("Answer cited, sentence by sentence");
+  await wait(900); if (id !== runId) return;
+  paths.forEach((p,i) => setBeam(i, false)); core.classList.add("thinking"); status("Searching for the plumber");
   await wait(1100); if (id !== runId) return;
-  core.classList.remove("thinking"); core.classList.add("refused"); refuse.classList.add("on");
+  core.classList.remove("thinking"); core.classList.add("refused"); refuse.classList.add("on"); status("No source · nothing written");
   nodes.forEach(n => n.classList.remove("dim"));
 }
 function flash(i) { nodes[i].classList.add("lit"); setTimeout(() => nodes[i].classList.remove("lit"), 900); }
@@ -658,24 +776,148 @@ new IntersectionObserver((es,o) => { if (!es[0].isIntersecting) return; o.discon
   const step = t => { const p = Math.min(1, (t - t0)/dur), e = 1 - Math.pow(1-p, 4); tk.textContent = Math.round(from*(1-e)).toLocaleString("en-US"); if (p < 1) requestAnimationFrame(step); };
   requestAnimationFrame(step); }, {threshold:.5}).observe(tk);
 
+/* "Get early access" opens a small pop-up instead of scrolling to the bottom */
+const bdlg = $("#beta-dialog");
+const closeBeta = () => { if (!bdlg.open) return; if (RED) { bdlg.close(); return; } bdlg.classList.add("closing"); setTimeout(() => { bdlg.classList.remove("closing"); bdlg.close(); }, 220); };
+$$("[data-beta]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); bdlg.showModal(); setTimeout(() => $("#beta-pop-email").focus(), 60); window.Ka && Ka.track("beta-popup-open"); }));
+$$("[data-close-beta]").forEach(b => b.addEventListener("click", closeBeta));
+bdlg.addEventListener("click", e => { if (e.target === bdlg) closeBeta(); });
+
+/* FAQ: animate the answer open and closed instead of snapping */
+$$("#faq details").forEach(d => { const sum = d.querySelector("summary"), body = d.querySelector(".dc"); let anim;
+  sum.addEventListener("click", e => { if (RED) return; e.preventDefault(); if (anim) anim.cancel();
+    const opening = !d.open; if (opening) d.open = true;
+    const h = body.scrollHeight;
+    anim = body.animate({height: opening ? ["0px", h + "px"] : [h + "px", "0px"], opacity: opening ? [0, 1] : [1, 0]}, {duration: opening ? 420 : 300, easing: "cubic-bezier(.16,1,.3,1)"});
+    anim.onfinish = () => { anim = null; if (!opening) d.open = false; };
+  }); });
+
+/* Retro grid on a canvas: real perspective, sub-pixel smooth lines, no texture shimmer */
+const rc = $("#retro");
+if (rc) { const rx = rc.getContext("2d"); let rw = 0, rh = 0, rraf = 0, rvis = false, t0 = performance.now();
+  const rsize = () => { const d = Math.min(2, devicePixelRatio || 1); rw = rc.clientWidth; rh = rc.clientHeight; rc.width = rw * d; rc.height = rh * d; rx.setTransform(d, 0, 0, d, 0, 0); };
+  const rdraw = now => { rraf = 0; if (!rvis) return;
+    rx.clearRect(0, 0, rw, rh);
+    const hz = rh * .32, cx = rw / 2, fov = rh * .9, camY = 1, cell = 1, speed = RED ? 0 : .45;
+    const off = ((now - t0) / 1000 * speed) % cell;
+    rx.lineWidth = 1;
+    for (let z = cell - off; z < 26; z += cell) {           /* horizontal lines, moving toward you */
+      const y = hz + fov * camY / (z + .6); if (y > rh + 2) continue;
+      const a = Math.max(0, Math.min(1, (y - hz) / (rh - hz))); rx.strokeStyle = `rgba(148,163,184,${(a * a * .34).toFixed(3)})`;
+      rx.beginPath(); rx.moveTo(0, y); rx.lineTo(rw, y); rx.stroke(); }
+    for (let i = -24; i <= 24; i++) {                        /* lines converging to the horizon */
+      const xb = cx + i * fov * .55 / .6, g = rx.createLinearGradient(0, hz, 0, rh);
+      g.addColorStop(0, "rgba(148,163,184,0)"); g.addColorStop(1, "rgba(148,163,184,.28)");
+      rx.strokeStyle = g; rx.beginPath(); rx.moveTo(cx + i * 2, hz); rx.lineTo(xb, rh + fov * .2); rx.stroke(); }
+    if (!RED) rraf = requestAnimationFrame(rdraw); };
+  new ResizeObserver(() => { rsize(); if (!rraf) rraf = requestAnimationFrame(rdraw); }).observe(rc);
+  new IntersectionObserver(([e]) => { rvis = e.isIntersecting; if (rvis && !rraf) rraf = requestAnimationFrame(rdraw); }).observe(rc); }
+
 /* Only one "Join" button on screen: the nav one appears when the hero one scrolls away */
 const navCta = $("#navCta");
 new IntersectionObserver(([e]) => { const show = !e.isIntersecting && e.boundingClientRect.top < 0; navCta.classList.toggle("show", show); navCta.inert = !show; }).observe($("#heroCta"));
 
-/* Mini graph: hub appears, people/places/files appear, links draw, then pulses flow into the hub */
-const mini = $("#mini");
-new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); mini.classList.add("on"); if (RED) return;
-  const g = $("#pulses"), spokes = [["58,30","150,75"],["242,30","150,75"],["58,120","150,75"],["242,120","150,75"]];
-  spokes.forEach(([a, b], i) => { const c = document.createElementNS(NS, "circle"); c.setAttribute("r", "3"); c.setAttribute("class", "pl"); c.setAttribute("opacity", "0");
-    c.innerHTML = `<animateMotion dur="2.8s" repeatCount="indefinite" begin="indefinite" path="M${a}L${b}" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .55 1"/><animate attributeName="opacity" dur="2.8s" repeatCount="indefinite" begin="indefinite" values="0;1;1;0" keyTimes="0;.2;.7;1"/>`;
-    g.appendChild(c); setTimeout(() => c.querySelectorAll("animate,animateMotion").forEach(a => a.beginElement()), 1500 + i*700); });
-}, {threshold:.5}).observe(mini);
+/* Graph of your life: force-directed graph (force-graph by Vasco Asturiano, MIT), loaded when it scrolls into view */
+const graphEl = $("#graph");
+const GDATA = {
+  nodes: [
+    {id:"Kitchen", kind:"hub"}, {id:"Paul Duval", kind:"person"}, {id:"Sam", kind:"person"},
+    {id:"Quote €8,420", kind:"file"}, {id:"Voice memo, 14 Mar", kind:"file"}, {id:"Re: kitchen quote", kind:"file"},
+    {id:"Lyon flat", kind:"place"}, {id:"Start: 2 May", kind:"date"}, {id:"Plumber", kind:"person"}
+  ],
+  links: [
+    ["Kitchen","Paul Duval"],["Kitchen","Quote €8,420"],["Kitchen","Voice memo, 14 Mar"],["Kitchen","Lyon flat"],["Kitchen","Start: 2 May"],["Kitchen","Plumber"],
+    ["Paul Duval","Quote €8,420"],["Paul Duval","Re: kitchen quote"],["Re: kitchen quote","Start: 2 May"],["Sam","Voice memo, 14 Mar"],["Sam","Lyon flat"]
+  ].map(([source, target]) => ({source, target}))
+};
+const loadScript = src => new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+new IntersectionObserver(async (es, o) => { if (!es[0].isIntersecting) return; o.disconnect();
+  try { await loadScript("https://cdn.jsdelivr.net/npm/force-graph@1.52.0/dist/force-graph.min.js"); } catch (e) { return; }
+  /* resolve tokens (they use light-dark()) to plain colours the canvas understands */
+  const probe = document.createElement("i"); probe.style.display = "none"; graphEl.appendChild(probe);
+  const C = k => { probe.style.color = `var(${k})`; return getComputedStyle(probe).color; };
+  const FG = C("--fg"), MUT = C("--muted"), CARD = C("--card"), LINE = C("--line2"), FROM = C("--from"), TO = C("--to");
+  const neighbours = new Map(GDATA.nodes.map(n => [n.id, new Set([n.id])]));
+  GDATA.links.forEach(l => { neighbours.get(l.source).add(l.target); neighbours.get(l.target).add(l.source); });
+  let hover = null;
+  const pill = (n, ctx, scale) => {
+    if (!Number.isFinite(n.x) || !Number.isFinite(n.y) || !Number.isFinite(scale) || scale <= 0) return;
+    const fs = 11.5 / scale, padX = 8 / scale, h = 22 / scale;
+    ctx.font = `${n.kind === "hub" ? 600 : 500} ${fs}px Geist, sans-serif`;
+    const w = ctx.measureText(n.id).width + padX * 2 + (n.kind === "hub" ? 0 : 10 / scale);
+    n.__w = w; n.__h = h; n.__pw = w * scale;
+    const dim = hover && !neighbours.get(hover).has(n.id);
+    ctx.globalAlpha = dim ? .25 : 1;
+    ctx.beginPath(); ctx.roundRect(n.x - w/2, n.y - h/2, w, h, h/2);
+    if (n.kind === "hub") { const g = ctx.createLinearGradient(n.x - w/2, n.y - h/2, n.x + w/2, n.y + h/2); g.addColorStop(0, FROM); g.addColorStop(1, TO); ctx.fillStyle = g; ctx.fill(); }
+    else { ctx.fillStyle = CARD; ctx.fill(); ctx.lineWidth = 1 / scale; ctx.strokeStyle = hover === n.id ? FROM : LINE; ctx.stroke();
+      ctx.beginPath(); ctx.arc(n.x - w/2 + padX + 2/scale, n.y, 2.6/scale, 0, Math.PI*2);
+      ctx.fillStyle = {person: FROM, file: MUT, place: "#9AA7BD", date: "#7FA6F8"}[n.kind]; ctx.fill(); }
+    ctx.fillStyle = n.kind === "hub" ? "#fff" : FG; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(n.id, n.x + (n.kind === "hub" ? 0 : 5/scale), n.y + .5/scale);
+    ctx.globalAlpha = 1;
+  };
+  const g = ForceGraph()(graphEl)
+    .graphData(GDATA)
+    .backgroundColor("rgba(0,0,0,0)")
+    .width(graphEl.clientWidth).height(graphEl.clientHeight)
+    .nodeId("id").nodeLabel(() => "")
+    .nodeCanvasObject(pill)
+    .nodePointerAreaPaint((n, color, ctx) => { ctx.fillStyle = color; if (n.__w) { ctx.beginPath(); ctx.roundRect(n.x - n.__w/2, n.y - n.__h/2, n.__w, n.__h, n.__h/2); ctx.fill(); } })
+    .linkColor(l => hover && !(l.source.id === hover || l.target.id === hover) ? "rgba(255,255,255,.04)" : LINE)
+    .linkWidth(1.2)
+    .linkDirectionalParticles(RED ? 0 : 1).linkDirectionalParticleWidth(2.6).linkDirectionalParticleSpeed(.005).linkDirectionalParticleColor(() => FROM)
+    .enableZoomInteraction(false).enablePanInteraction(false).enableNodeDrag(true)
+    .autoPauseRedraw(false)
+    .d3VelocityDecay(.3)
+    .warmupTicks(300)
+    .cooldownTicks(90)
+    .onNodeHover(n => { hover = n ? n.id : null; graphEl.style.cursor = n ? "grab" : ""; })
+    .onNodeDragEnd(n => { n.fx = undefined; n.fy = undefined; });
+  g.d3Force("charge").strength(-170);
+  const pw = n => n.__pw || n.id.length * 6.6 + 30;
+  /* on narrow screens, pull nodes toward the vertical axis so the labels fit side by side without shrinking */
+  const squash = a => { const sx = innerWidth < 560 ? .07 : 0; GDATA.nodes.forEach(n => { n.vx -= n.x * sx * a; }); };
+  squash.initialize = () => {};
+  g.d3Force("squash", squash);
+  /* labels are pills, so keep them from overlapping: push overlapping pairs apart, mostly vertically */
+  const collide = a => { const N = GDATA.nodes; for (let i = 0; i < N.length; i++) for (let j = i + 1; j < N.length; j++) { const p = N[i], q = N[j];
+    const dx = q.x - p.x, dy = q.y - p.y, ox = (pw(p) + pw(q)) / 2 + 8 - Math.abs(dx), oy = 30 - Math.abs(dy);
+    if (ox > 0 && oy > 0) { const sy = (dy < 0 ? -1 : 1) * oy * .5 * a, sxx = (dx < 0 ? -1 : 1) * Math.min(ox, 20) * .15 * a; q.vy += sy; p.vy -= sy; q.vx += sxx; p.vx -= sxx; } } };
+  collide.initialize = () => {};
+  g.d3Force("collide", collide);
+  g.d3Force("link").distance(l => l.source.kind === "hub" || l.target.kind === "hub" ? 62 : 72);
+  /* fit the whole graph, labels included, with room to spare, never zoomed in */
+  const fitAll = ms => { const W = graphEl.clientWidth, H = graphEl.clientHeight, pad = 14;
+    if (W < 20 || H < 20 || !GDATA.nodes.every(n => Number.isFinite(n.x) && Number.isFinite(n.y))) return;
+    let k = 1, l, r, t, b;
+    const ext = () => { l = t = Infinity; r = b = -Infinity; GDATA.nodes.forEach(n => { l = Math.min(l, n.x * k - pw(n) / 2); r = Math.max(r, n.x * k + pw(n) / 2); t = Math.min(t, n.y * k - 11); b = Math.max(b, n.y * k + 11); }); };
+    for (let i = 0; i < 4; i++) { ext(); k = Math.min(1, k * (W - 2 * pad) / (r - l), k * (H - 2 * pad) / (b - t)); }
+    ext(); g.zoom(k, ms); g.centerAt((l + r) / 2 / k, (t + b) / 2 / k, ms); };
+  let shown = false;
+  /* fit before showing: a fit made before the nodes have positions would leave the view broken (that was the top-left bug) */
+  const fitNow = () => { fitAll(0); return Number.isFinite(g.zoom()) && Number.isFinite(g.centerAt().x); };
+  const reveal = () => { if (shown) return; requestAnimationFrame(() => requestAnimationFrame(() => { if (shown) return; if (graphEl.clientWidth < 20 || !fitNow()) { setTimeout(reveal, 50); return; } shown = true; graphEl.classList.add("ready"); })); };
+  /* the layout is computed before the first frame (warmup), then shown already fitted; after that drags settle normally */
+  g.onEngineTick(reveal);
+  g.onEngineStop(() => { reveal(); g.cooldownTicks(Infinity).cooldownTime(2500); });
+  new ResizeObserver(() => { g.width(graphEl.clientWidth).height(graphEl.clientHeight); if (shown) fitAll(300); }).observe(graphEl);
+  g.onNodeDragEnd(n => { n.fx = undefined; n.fy = undefined; setTimeout(() => fitAll(600), 900); });
+}, {rootMargin: "200px"}).observe(graphEl);
 
 /* Hero compare stage: the line follows the mouse (no click), touch drags it */
 const stage = $("#stage"), handle = $("#handle");
 let pos = 50, dragging = false;
-const setPosPct = p => { pos = Math.max(0, Math.min(100, p)); stage.style.setProperty("--pos", pos + "%"); handle.setAttribute("aria-valuenow", Math.round(pos)); };
-const fromX = x => { const r = stage.getBoundingClientRect(); setPosPct((x - r.left) / r.width * 100); };
+const paint = () => { stage.style.setProperty("--pos", pos + "%"); handle.setAttribute("aria-valuenow", Math.round(pos)); };
+const setPosPct = p => { pos = goal = Math.max(0, Math.min(100, p)); paint(); };
+/* the line eases toward the pointer every frame, so re-entering the stage never makes it jump */
+let goal = 50, glideRaf = 0;
+const glideTo = p => { goal = Math.max(0, Math.min(100, p)); if (RED) { setPosPct(goal); return; } if (!glideRaf) glideRaf = requestAnimationFrame(glideStep); };
+let glideLast = 0;
+function glideStep(t) { const dt = glideLast ? Math.min(.05, (t - glideLast) / 1000) : 1/60; glideLast = t;
+  pos += (goal - pos) * (1 - Math.exp(-dt * 9)); if (Math.abs(goal - pos) < .05) pos = goal; paint();
+  if (pos !== goal) glideRaf = requestAnimationFrame(glideStep); else { glideRaf = 0; glideLast = 0; } }
+const fromX = x => { const r = stage.getBoundingClientRect(); glideTo((x - r.left) / r.width * 100); };
 const used = () => handle.classList.add("used");
 if (!matchMedia("(hover:hover)").matches) { $("#dragme").textContent = "Drag"; $("#stagecap").textContent = "Drag the line: a typical notes app on the left, Ka on the right."; }
 stage.addEventListener("pointermove", e => { if (e.pointerType === "mouse" || dragging) { fromX(e.clientX); used(); } });
@@ -697,19 +939,8 @@ demo.src = vert ? "media/ka-demo-9x16.mp4" : "media/ka-demo-16x9.mp4";
 /* plays muted when it scrolls into view, pauses when it leaves */
 new IntersectionObserver(([e]) => { if (RED) return; if (e.isIntersecting) demo.play().catch(() => {}); else demo.pause(); }, {threshold:.5}).observe(demo);
 
-/* Animated theme toggler (Magic UI): circular reveal from the button via View Transitions */
-const tt = $("#tt");
-const syncIcon = t => tt.querySelector("use").setAttribute("href", t === "dark" ? "#i-sun" : "#i-moon");
-syncIcon(Ka.theme());
-tt.addEventListener("click", async () => {
-  const next = Ka.theme() === "dark" ? "light" : "dark";
-  if (!document.startViewTransition || RED) { Ka.setTheme(next); syncIcon(next); return; }
-  const r = tt.getBoundingClientRect(), x = r.left + r.width/2, y = r.top + r.height/2;
-  const rad = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-  await document.startViewTransition(() => { Ka.setTheme(next); syncIcon(next); }).ready;
-  document.documentElement.animate({clipPath:[`circle(0px at ${x}px ${y}px)`, `circle(${rad}px at ${x}px ${y}px)`]}, {duration:600, easing:"cubic-bezier(.16,1,.3,1)", pseudoElement:"::view-transition-new(root)"});
-});
 }
 </script>
+<script src="ka-fx.js" defer></script>
 </body>
 </html>

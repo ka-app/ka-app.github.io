@@ -82,6 +82,8 @@
     document.querySelectorAll("[data-close]").forEach(function (b) { b.addEventListener("click", function () { dlg.close ? dlg.close() : dlg.removeAttribute("open"); }); });
     if (dlg) dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
     if (fform) fform.addEventListener("submit", function (ev) { ev.preventDefault(); send(fform, "founder", {}); });
+    var bform = document.getElementById("beta-pop-form");
+    if (bform) bform.addEventListener("submit", function (ev) { ev.preventDefault(); send(bform, "beta", { source: "popup" }); });
     document.querySelectorAll('a[href="#join"]').forEach(function (a) { a.addEventListener("click", function () { track("beta-cta-click"); }); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind); else bind();
