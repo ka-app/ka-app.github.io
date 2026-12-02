@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Download the beta · Ka</title>
+<meta name="description" content="Download the Ka beta for Windows and Mac, with SHA-256 checksums and VirusTotal reports.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#09090B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2360A5FA'/%3E%3Cstop offset='1' stop-color='%231E3A8A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='40' height='40' rx='12' fill='url(%23g)'/%3E%3Cpath d='M14 13v17a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4V13M14 13h3.4M34 13h-3.4' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="sub.css">
+<script src="beta.js"></script>
+</head>
+<body>
+<main>
+  <a class="back" href="./">&larr; Back to Ka</a>
+  <h1>Download the Ka beta</h1>
+  <p class="lede">Free during the beta. Thank you for testing it. <span id="ver"></span></p>
+
+  <div class="note info hidden" id="closed">
+    <b>The beta is invite-only for now.</b>
+    <p>Invites go out in small batches. <a href="./#join">Join the list</a> and you'll get one email with the download link when your turn comes.</p>
+  </div>
+
+  <div class="cards" id="cards">
+    <section class="card" data-os="windows" aria-labelledby="w-t">
+      <h3 id="w-t">Windows</h3>
+      <p class="req">Windows 10 or 11, 64-bit. 8 GB of memory minimum, 16 GB recommended.</p>
+      <a class="btn" data-dl aria-disabled="true">Download for Windows</a>
+      <dl class="facts">
+        <div><dt>File</dt><dd class="mono" data-file>Not available yet</dd></div>
+        <div><dt>Size</dt><dd data-size>–</dd></div>
+        <div><dt>SHA-256</dt><dd><span class="hash"><code data-sha>–</code><button class="copy hidden" type="button" data-copy>Copy</button></span></dd></div>
+        <div><dt>VirusTotal</dt><dd data-vt>–</dd></div>
+      </dl>
+    </section>
+    <section class="card" data-os="macos" aria-labelledby="m-t">
+      <h3 id="m-t">Mac</h3>
+      <p class="req">Apple Silicon (M1 or later), macOS 13 or later. 8 GB of memory minimum, 16 GB recommended.</p>
+      <a class="btn" data-dl aria-disabled="true">Download for Mac</a>
+      <dl class="facts">
+        <div><dt>File</dt><dd class="mono" data-file>Not available yet</dd></div>
+        <div><dt>Size</dt><dd data-size>–</dd></div>
+        <div><dt>SHA-256</dt><dd><span class="hash"><code data-sha>–</code><button class="copy hidden" type="button" data-copy>Copy</button></span></dd></div>
+        <div><dt>VirusTotal</dt><dd data-vt>–</dd></div>
+      </dl>
+    </section>
+  </div>
+  <p class="k">Linux isn't ready yet. If you'd use it, say so in the <a href="./#join">sign-up form</a>: it's how we decide.</p>
+
+  <div class="note">
+    <b>Ka isn't code-signed yet, so your computer will warn you.</b>
+    <p>Signing certificates cost money every year, so we're buying them once the beta proves people want Ka. Until then, Windows shows "Windows protected your PC" and macOS says it can't check the app. Opening it takes three clicks: <a href="first-launch.html">here's exactly how</a>.</p>
+    <p>If you'd rather not, that's a fair choice. Signed builds come before the public launch.</p>
+  </div>
+
+  <h2>Check the file before opening it</h2>
+  <p>Compare the SHA-256 shown above with the one of the file you downloaded. If they match, it's the exact file we built.</p>
+  <p><b>Windows</b> (PowerShell, in your Downloads folder):</p>
+  <pre><code>Get-FileHash .\<span data-name="windows">Ka_x64-setup.exe</span> -Algorithm SHA256</code></pre>
+  <p><b>Mac</b> (Terminal):</p>
+  <pre><code>shasum -a 256 ~/Downloads/<span data-name="macos">Ka_aarch64.dmg</span></code></pre>
+  <p>The VirusTotal link shows the result of 70-odd antivirus engines on that same file. A new, unsigned installer sometimes gets one or two generic "machine learning" flags from small engines. We report those as false positives and list them here, rather than hide them.</p>
+
+  <h2>What connects to the internet</h2>
+  <ul>
+    <li><b>Once, at first launch:</b> Ka downloads its AI models (2 to 5 GB depending on your computer) from Hugging Face, at fixed versions, and checks each file's SHA-256. You can skip this and install them from a folder instead.</li>
+    <li><b>Update check:</b> off by default. If you turn it on, it's one plain request at startup, with no ID and no statistics.</li>
+    <li><b>Everything else:</b> nothing. Your files, questions and answers never leave your computer.</li>
+  </ul>
+  <p>Don't take our word for it: every connection Ka makes is listed in <b>Settings → Network</b>. You can also turn Wi-Fi off once the models are installed, or watch with a firewall like LuLu (Mac) or the Windows Defender Firewall. <a href="first-launch.html#offline">How to check</a>.</p>
+
+  <h2>Feedback</h2>
+  <p>Reply to your invite email. Bugs, confusing screens, a question it should have answered, an answer it should have refused: all of it helps. Beta testers keep the founder price when Ka goes paid.</p>
+
+  <footer><span>Ka. Made by an independent developer.</span><a href="first-launch.html">First launch help</a><a href="privacy.html">Privacy</a></footer>
+</main>
+<script>
+(function () {
+  var B = window.KA_BETA || {}, F = B.files || {}, any = false;
+  if (B.version) document.getElementById("ver").textContent = "Version " + B.version + (B.date ? ", " + B.date : "") + ".";
+  function mb(n) { return n ? Math.round(n / 1e6) + " MB" : "–"; }
+  document.querySelectorAll(".card[data-os]").forEach(function (card) {
+    var os = card.dataset.os, f = F[os] || {};
+    if (!f.url) return;
+    any = true;
+    var a = card.querySelector("[data-dl]");
+    a.href = f.url; a.removeAttribute("aria-disabled"); a.setAttribute("download", "");
+    card.querySelector("[data-file]").textContent = f.file || f.url.split("/").pop();
+    card.querySelector("[data-size]").textContent = mb(f.bytes);
+    if (f.sha256) {
+      card.querySelector("[data-sha]").textContent = f.sha256;
+      var c = card.querySelector("[data-copy]");
+      c.classList.remove("hidden");
+      c.addEventListener("click", function () {
+        try { navigator.clipboard.writeText(f.sha256).then(function () { c.textContent = "Copied"; setTimeout(function () { c.textContent = "Copy"; }, 1500); }); } catch (e) {}
+      });
+    }
+    var vt = card.querySelector("[data-vt]");
+    if (f.virustotal) {
+      vt.innerHTML = "";
+      var l = document.createElement("a");
+      l.href = f.virustotal; l.rel = "noopener"; l.target = "_blank";
+      l.textContent = f.scan ? f.scan + " engines flag it" : "See the report";
+      if (f.scan && /^0\s*\//.test(f.scan)) l.className = "vt-ok";
+      vt.appendChild(l);
+    }
+    var n = document.querySelector('[data-name="' + os + '"]');
+    if (n && f.file) n.textContent = f.file;
+  });
+  if (!any) document.getElementById("closed").classList.remove("hidden");
+})();
+</script>
+</body>
+</html>
