@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opening Ka the first time · Ka</title>
+<meta name="description" content="Ka's beta isn't code-signed yet. How to open it on Windows and Mac, how to check the file, and how to see that it stays offline.">
+<link rel="canonical" href="https://ka-app.github.io/first-launch.html">
+<meta name="theme-color" content="#09090B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2360A5FA'/%3E%3Cstop offset='1' stop-color='%231E3A8A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='40' height='40' rx='12' fill='url(%23g)'/%3E%3Cpath d='M14 13v17a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4V13M14 13h3.4M34 13h-3.4' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="sub.css">
+</head>
+<body>
+<main>
+  <a class="back" href="download.html">&larr; Back to the download</a>
+  <h1>Opening Ka the first time</h1>
+  <p class="lede">The beta isn't code-signed yet, so Windows and macOS don't know who made it and show a warning. Here's how to open it anyway, and how to check it's safe first.</p>
+  <nav class="tabs" aria-label="Jump to"><a href="#windows">Windows</a><a href="#mac">Mac</a><a href="#check">Check the file</a><a href="#offline">Check it stays offline</a></nav>
+
+  <div class="note info">
+    <b>Why isn't it signed?</b>
+    <p>A signature proves who published an app. It costs about €100 a year on Mac and €200 a year on Windows. We'll buy both before the public launch. For a small beta, we'd rather spend that once we know people want Ka. A signature says who made the app. It doesn't say what the app does: for that, check the file and watch the network (below).</p>
+  </div>
+
+  <h2 id="windows">Windows</h2>
+  <ol class="steps">
+    <li>Double-click <code>Ka_…_x64-setup.exe</code>. A blue window says <b>"Windows protected your PC"</b>.</li>
+    <li>Click <b>More info</b> (small link under the text).</li>
+    <li>Check that the file name is the one you downloaded, then click <b>Run anyway</b>.</li>
+    <li>The installer starts. Ka installs for your user only, no administrator rights needed.</li>
+  </ol>
+  <p>If your browser blocks the download ("not commonly downloaded"), open the downloads list, click the three dots next to the file and choose <b>Keep</b>, then <b>Keep anyway</b>.</p>
+  <p>If Microsoft Defender quarantines it, please tell us (reply to your invite email): it's a false positive we need to report to Microsoft. Don't turn off your antivirus for Ka.</p>
+
+  <h2 id="mac">Mac</h2>
+  <ol class="steps">
+    <li>Open the <code>.dmg</code> and drag <b>Ka</b> into <b>Applications</b>.</li>
+    <li>Open Ka from Applications. macOS says it <b>can't verify</b> the app. Click <b>Done</b> (not "Move to Trash").</li>
+    <li>Open <b>System Settings → Privacy &amp; Security</b> and scroll down to <b>Security</b>. You'll see "Ka was blocked to protect your Mac". Click <b>Open Anyway</b>.</li>
+    <li>Confirm with your password or Touch ID, then click <b>Open Anyway</b> once more. From now on, Ka opens normally.</li>
+  </ol>
+  <p>Since macOS 15 Sequoia, right-click → Open no longer skips the warning: the steps above are the way.</p>
+  <p><b>If macOS says Ka "is damaged and can't be opened"</b>, the file isn't broken: macOS says this about unsigned apps downloaded from the internet. In Terminal, run:</p>
+  <pre><code>xattr -dr com.apple.quarantine /Applications/Ka.app</code></pre>
+  <p>This removes the "downloaded from the internet" flag from Ka only. Then open Ka again.</p>
+
+  <h2 id="check">Check the file first</h2>
+  <p>On the <a href="download.html">download page</a>, each installer shows its SHA-256 checksum and a VirusTotal report. Compute the checksum of the file you got:</p>
+  <p><b>Windows</b> (PowerShell): <code>Get-FileHash .\Downloads\Ka_…_x64-setup.exe</code></p>
+  <p><b>Mac</b> (Terminal): <code>shasum -a 256 ~/Downloads/Ka_…_aarch64.dmg</code></p>
+  <p>Same string as on the page = same file we built and scanned. Different = don't open it, and tell us.</p>
+
+  <h2 id="offline">Check it stays offline</h2>
+  <p>Ka needs the internet once: to download its AI models at first launch (from Hugging Face, each file checked by SHA-256). You can also install them from a folder and never connect at all. After that, Ka works with no network.</p>
+  <ul>
+    <li><b>In Ka:</b> <b>Settings → Network</b> lists every connection Ka has ever made, with the address and the reason.</li>
+    <li><b>The simple test:</b> once the models are installed, turn Wi-Fi off and ask a question. Same answer, same speed.</li>
+    <li><b>The strict test:</b> on Mac, install <a href="https://objective-see.org/products/lulu.html" rel="noopener">LuLu</a> (free, open source) and watch it while you use Ka. On Windows, open <code>resmon</code> → Network tab and look for Ka's processes, or block Ka in Windows Defender Firewall: everything keeps working.</li>
+  </ul>
+  <p>Ka checks for updates only if you turn that on (off by default), and then sends one plain request with no ID.</p>
+
+  <h2>Uninstall</h2>
+  <p><b>Windows:</b> Settings → Apps → Ka → Uninstall. <b>Mac:</b> drag Ka from Applications to the Trash. Your vaults stay where you created them: delete those folders too if you want everything gone.</p>
+
+  <h2>Stuck?</h2>
+  <p>Reply to your invite email with your system version and a screenshot. We read every one.</p>
+
+  <footer><span>Ka. Made by an independent developer.</span><a href="download.html">Download</a><a href="privacy.html">Privacy</a></footer>
+</main>
+</body>
+</html>
