@@ -11,7 +11,7 @@ window.KA_BETA = {
   version: "",            // e.g. "0.2.0 beta 1"
   date: "",               // e.g. "10 December 2026"
   realVideo: "media/ka-real.mp4",
-  realPoster: "media/ka-real.jpg",         // e.g. "media/ka-real.jpg"
+  realPoster: "media/ka-real.jpg",
   files: {
     windows: { url: "", file: "", bytes: 0, sha256: "", virustotal: "", scan: "" },  // scan e.g. "0 / 72"
     macos:   { url: "", file: "", bytes: 0, sha256: "", virustotal: "", scan: "" }
