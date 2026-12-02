@@ -1,114 +1,179 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bg="orb" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Download the beta · Ka</title>
-<meta name="description" content="Download the Ka beta for Windows and Mac, with SHA-256 checksums and VirusTotal reports.">
+<meta name="description" content="Download the Ka beta for Mac and Windows, with SHA-256 checksums and VirusTotal reports.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#09090B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2360A5FA'/%3E%3Cstop offset='1' stop-color='%231E3A8A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='40' height='40' rx='12' fill='url(%23g)'/%3E%3Cpath d='M14 13v17a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4V13M14 13h3.4M34 13h-3.4' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="sub.css">
-<script src="beta.js"></script>
+<link rel="apple-touch-icon" href="media/icon-180.png">
+<link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="beta.css">
 </head>
 <body>
-<main>
-  <a class="back" href="./">&larr; Back to Ka</a>
-  <h1>Download the Ka beta</h1>
-  <p class="lede">Free during the beta. Thank you for testing it. <span id="ver"></span></p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><linearGradient id="g-brand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--from)"/><stop offset="1" style="stop-color:var(--to)"/></linearGradient></defs>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 11a7 7 0 0014 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6 2.5h8l4.5 4.5v14.5H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2.5V7h4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 13h6M9 16.5h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 7l8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.5" cy="9.5" r="1.8" fill="currentColor"/><path d="M3.5 17l5-5 4 4 3-3 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.5" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lr" viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-off" viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 4.2-2.6M19 12.9a10 10 0 0 0-2.1-1.6M1.9 9.3a15 15 0 0 1 3.6-2.5M22.1 9.3A15 15 0 0 0 11 5.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="20" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="logo-ka" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="12" fill="url(#g-brand)"/><path d="M14 13v17a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4V13M14 13h3.4M34 13h-3.4" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-4zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z" fill="currentColor"/></symbol>
+  <symbol id="i-win" viewBox="0 0 24 24"><path d="M3 5.3l7.4-1v7.2H3zM11.3 4.2L21 3v8.5h-9.7zM3 12.5h7.4v7.2L3 18.7zM11.3 12.5H21V21l-9.7-1.3z" fill="currentColor"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 10l3 2.5L7 15M12.5 15H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
 
-  <div class="note info hidden" id="closed">
-    <b>The beta is invite-only for now.</b>
-    <p>Invites go out in small batches. <a href="./#join">Join the list</a> and you'll get one email with the download link when your turn comes.</p>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="./" title="Ka: your double, the part of you that remembers"><svg><use href="#logo-ka"/></svg>Ka</a>
+  <a class="l" href="download.html" aria-current=page>Download</a><a class="l" href="first-launch.html">Opening Ka</a><a class="l" href="./#faq">FAQ</a>
+  <a class="shimmer navcta show" href="./#join" style="height:38px;padding:0 16px;font-size:14px"><span class="spark"><i></i></span><span class="back"></span>Get early access<span class="hi"></span></a>
+</nav>
+
+<main id="top">
+<section class="hero sub">
+  <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+  <div class="dots" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow fade"><span class="sb sb-b" aria-hidden="true"></span><span class="sb sb-t" aria-hidden="true"></span><span class="eb-in"><svg class="wifi" viewBox="0 0 24 24" aria-hidden="true"><circle class="w0" cx="12" cy="19" r="1.5"/><path class="w1" d="M8.6 15.4a4.8 4.8 0 0 1 6.8 0"/><path class="w2" d="M5.3 12.1a9.5 9.5 0 0 1 13.4 0"/><path class="w3" d="M2 8.8a14 14 0 0 1 20 0"/><path class="ws" pathLength="1" d="M4 4l16 16"/></svg><span class="shiny" id="eb">Private beta · Free</span></span></span>
+      <h1>Download Ka.</h1>
+      <p class="lede fade">Your files stay on your computer, and so does Ka. Free during the beta, for Mac and Windows.</p>
+      <ul class="trust fade" aria-label="Privacy guarantees"><li><svg><use href="#i-check"/></svg>No account</li><li><svg><use href="#i-check"/></svg>No telemetry</li><li><svg><use href="#i-check"/></svg>Encrypted vault</li><li><svg><use href="#i-check"/></svg>Works offline</li></ul>
+    </div>
   </div>
+</section>
 
-  <div class="cards" id="cards">
-    <section class="card" data-os="windows" aria-labelledby="w-t">
-      <h3 id="w-t">Windows</h3>
-      <p class="req">Windows 10 or 11, 64-bit. 8 GB of memory minimum, 16 GB recommended.</p>
-      <a class="btn" data-dl aria-disabled="true">Download for Windows</a>
-      <dl class="facts">
-        <div><dt>File</dt><dd class="mono" data-file>Not available yet</dd></div>
-        <div><dt>Size</dt><dd data-size>–</dd></div>
-        <div><dt>SHA-256</dt><dd><span class="hash"><code data-sha>–</code><button class="copy hidden" type="button" data-copy>Copy</button></span></dd></div>
-        <div><dt>VirusTotal</dt><dd data-vt>–</dd></div>
-      </dl>
-    </section>
-    <section class="card" data-os="macos" aria-labelledby="m-t">
-      <h3 id="m-t">Mac</h3>
-      <p class="req">Apple Silicon (M1 or later), macOS 13 or later. 8 GB of memory minimum, 16 GB recommended.</p>
-      <a class="btn" data-dl aria-disabled="true">Download for Mac</a>
-      <dl class="facts">
-        <div><dt>File</dt><dd class="mono" data-file>Not available yet</dd></div>
-        <div><dt>Size</dt><dd data-size>–</dd></div>
-        <div><dt>SHA-256</dt><dd><span class="hash"><code data-sha>–</code><button class="copy hidden" type="button" data-copy>Copy</button></span></dd></div>
-        <div><dt>VirusTotal</dt><dd data-vt>–</dd></div>
-      </dl>
-    </section>
+<section class="tight" id="download" style="padding-top:24px">
+  <div class="wrap">
+    <div class="closed" id="closed" hidden><div class="mc fade"><div class="in">
+      <span class="gift-k">Invite only</span>
+      <h3 style="font-size:24px;letter-spacing:-.03em">The beta opens in small batches.</h3>
+      <p class="muted">Leave your email and you'll get one message with the download link when your turn comes. No newsletter.</p>
+      <a class="shimmer magnet" href="./#join" style="margin-top:8px"><span class="spark"><i></i></span><span class="back"></span>Request an invite<svg><use href="#i-arrow"/></svg><span class="hi"></span></a>
+    </div></div></div>
+    <div class="platforms" id="platforms">
+      <div class="mc fade plat" data-os="macos"><div class="in">
+        <div class="plat-h"><span class="plat-ico"><svg><use href="#i-apple"/></svg></span><div><h3>Mac</h3><p class="mono">Apple Silicon · macOS 13+</p></div><span class="gift-k rec" hidden>This computer</span></div>
+        <p class="req">M1 or later. 8 GB of memory, 16 GB recommended.</p>
+        <a class="shimmer" data-dl aria-disabled="true"><span class="spark"><i></i></span><span class="back"></span><svg><use href="#i-dl"/></svg>Download for Mac<span class="sz" data-size></span><span class="hi"></span></a>
+        <dl class="facts">
+          <div><dt>File</dt><dd class="mono" data-file>Not published yet</dd></div>
+          <div><dt>SHA-256</dt><dd class="sha"><span class="mono" data-sha>–</span><button class="copy" type="button" data-copy aria-label="Copy the SHA-256" hidden><svg><use href="#i-copy"/></svg></button></dd></div>
+          <div><dt>VirusTotal</dt><dd data-vt><span class="muted">–</span></dd></div>
+        </dl>
+      </div></div>
+      <div class="mc fade plat" data-os="windows"><div class="in">
+        <div class="plat-h"><span class="plat-ico"><svg><use href="#i-win"/></svg></span><div><h3>Windows</h3><p class="mono">x64 · Windows 10 and 11</p></div><span class="gift-k rec" hidden>This computer</span></div>
+        <p class="req">64-bit. 8 GB of memory, 16 GB recommended.</p>
+        <a class="shimmer" data-dl aria-disabled="true"><span class="spark"><i></i></span><span class="back"></span><svg><use href="#i-dl"/></svg>Download for Windows<span class="sz" data-size></span><span class="hi"></span></a>
+        <dl class="facts">
+          <div><dt>File</dt><dd class="mono" data-file>Not published yet</dd></div>
+          <div><dt>SHA-256</dt><dd class="sha"><span class="mono" data-sha>–</span><button class="copy" type="button" data-copy aria-label="Copy the SHA-256" hidden><svg><use href="#i-copy"/></svg></button></dd></div>
+          <div><dt>VirusTotal</dt><dd data-vt><span class="muted">–</span></dd></div>
+        </dl>
+      </div></div>
+    </div>
+    <p class="note fade">Linux isn't ready yet. If you'd use it, say so <a href="./#join" style="color:var(--acc)">in the sign-up form</a>: that's how we decide.</p>
   </div>
-  <p class="k">Linux isn't ready yet. If you'd use it, say so in the <a href="./#join">sign-up form</a>: it's how we decide.</p>
+</section>
 
-  <div class="note">
-    <b>Ka isn't code-signed yet, so your computer will warn you.</b>
-    <p>Signing certificates cost money every year, so we're buying them once the beta proves people want Ka. Until then, Windows shows "Windows protected your PC" and macOS says it can't check the app. Opening it takes three clicks: <a href="first-launch.html">here's exactly how</a>.</p>
-    <p>If you'd rather not, that's a fair choice. Signed builds come before the public launch.</p>
+<section class="tight">
+  <div class="wrap">
+    <h2 class="fade" style="text-align:center">Before you open it.</h2>
+    <p class="sec-lede fade">An unknown app asking for your files should earn your trust. Here's how to check this one.</p>
+    <div class="trio">
+      <div class="mc fade"><div class="in"><span class="ic"><svg><use href="#i-lock"/></svg></span><h3>Not code-signed yet</h3><p>Signing costs about €300 a year, so we're buying it before the public launch. Until then your computer shows a warning, and opening Ka takes three clicks. <a href="first-launch.html">Here's how.</a></p></div></div>
+      <div class="mc fade"><div class="in"><span class="ic"><svg><use href="#i-term"/></svg></span><h3>Same file we built</h3><p>Compare the SHA-256 above with the one of your download. Same string, same file.</p><span class="code"><span class="k"># Mac</span>
+shasum -a 256 <span data-name="macos">Ka.dmg</span>
+<span class="k"># Windows (PowerShell)</span>
+Get-FileHash <span data-name="windows">Ka-setup.exe</span></span></div></div>
+      <div class="mc fade"><div class="in"><span class="ic"><svg><use href="#i-shield"/></svg></span><h3>Scanned by 70 antivirus engines</h3><p>Each installer links to its VirusTotal report. A new, unsigned app sometimes gets a generic flag from a small engine. We report those as false positives and show them here instead of hiding them.</p></div></div>
+    </div>
   </div>
+</section>
 
-  <h2>Check the file before opening it</h2>
-  <p>Compare the SHA-256 shown above with the one of the file you downloaded. If they match, it's the exact file we built.</p>
-  <p><b>Windows</b> (PowerShell, in your Downloads folder):</p>
-  <pre><code>Get-FileHash .\<span data-name="windows">Ka_x64-setup.exe</span> -Algorithm SHA256</code></pre>
-  <p><b>Mac</b> (Terminal):</p>
-  <pre><code>shasum -a 256 ~/Downloads/<span data-name="macos">Ka_aarch64.dmg</span></code></pre>
-  <p>The VirusTotal link shows the result of 70-odd antivirus engines on that same file. A new, unsigned installer sometimes gets one or two generic "machine learning" flags from small engines. We report those as false positives and list them here, rather than hide them.</p>
-
-  <h2>What connects to the internet</h2>
-  <ul>
-    <li><b>Once, at first launch:</b> Ka downloads its AI models (2 to 5 GB depending on your computer) from Hugging Face, at fixed versions, and checks each file's SHA-256. You can skip this and install them from a folder instead.</li>
-    <li><b>Update check:</b> off by default. If you turn it on, it's one plain request at startup, with no ID and no statistics.</li>
-    <li><b>Everything else:</b> nothing. Your files, questions and answers never leave your computer.</li>
-  </ul>
-  <p>Don't take our word for it: every connection Ka makes is listed in <b>Settings → Network</b>. You can also turn Wi-Fi off once the models are installed, or watch with a firewall like LuLu (Mac) or the Windows Defender Firewall. <a href="first-launch.html#offline">How to check</a>.</p>
-
-  <h2>Feedback</h2>
-  <p>Reply to your invite email. Bugs, confusing screens, a question it should have answered, an answer it should have refused: all of it helps. Beta testers keep the founder price when Ka goes paid.</p>
-
-  <footer><span>Ka. Made by an independent developer.</span><a href="first-launch.html">First launch help</a><a href="privacy.html">Privacy</a></footer>
+<section class="tight" id="faq">
+  <div class="wrap">
+    <h2 class="fade" style="text-align:center">What it connects to.</h2>
+    <div class="faq fade">
+      <details open><summary>Once, at first launch: the AI models<svg><use href="#i-plus"/></svg></summary><div class="dc"><p>Ka downloads its models from Hugging Face, 2 to 5 GB depending on your computer, at fixed versions, and checks each file's SHA-256. You can also install them from a folder and never connect at all.</p></div></details>
+      <details><summary>Updates: only if you ask<svg><use href="#i-plus"/></svg></summary><div class="dc"><p>Update checks are off by default. Turn them on and Ka sends one plain request at startup, with no ID and no statistics. Installing is always your call.</p></div></details>
+      <details><summary>Your files, questions and answers: never<svg><use href="#i-plus"/></svg></summary><div class="dc"><p>There's no account and no server. Everything is indexed, transcribed and answered on your computer, in an encrypted vault.</p></div></details>
+      <details><summary>How to check all of this yourself<svg><use href="#i-plus"/></svg></summary><div class="dc"><p>Ka lists every connection it has made in <b>Settings → Network</b>. Or turn Wi-Fi off once the models are installed, or watch it with a firewall. <a href="first-launch.html#offline">Step by step</a>.</p></div></details>
+      <details><summary>Found a bug?<svg><use href="#i-plus"/></svg></summary><div class="dc"><p>Reply to your invite email, with a screenshot if you can. A question it refused but should have answered is the most useful thing you can send. Beta testers pay €29 instead of €49 when Ka goes paid.</p></div></details>
+    </div>
+  </div>
+</section>
 </main>
+<footer><div class="wrap"><span>Ka. Made by an independent developer.</span><a href="download.html">Download</a><a href="first-launch.html">Opening Ka</a><a href="privacy.html">Privacy</a></div></footer>
+
+<script src="beta.js"></script>
+<script src="core.js"></script>
+<script>window.Ka && Ka.setTheme("dark");</script>
+<script src="kabg.js" defer></script>
+<script src="ka-fx.js" defer></script>
+<script>
+(function () {
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, {threshold: .12});
+  $$(".fade").forEach(function (el, i) { if (el.closest(".hero")) setTimeout(function () { el.classList.add("in"); }, 200 + i * 110); else io.observe(el); });
+  $$(".mc").forEach(function (c) {
+    c.addEventListener("pointermove", function (e) { var r = c.getBoundingClientRect(); c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px"); });
+    c.addEventListener("pointerleave", function () { c.style.setProperty("--mx", "-400px"); c.style.setProperty("--my", "-400px"); });
+  });
+})();
+</script>
 <script>
 (function () {
   var B = window.KA_BETA || {}, F = B.files || {}, any = false;
-  if (B.version) document.getElementById("ver").textContent = "Version " + B.version + (B.date ? ", " + B.date : "") + ".";
-  function mb(n) { return n ? Math.round(n / 1e6) + " MB" : "–"; }
-  document.querySelectorAll(".card[data-os]").forEach(function (card) {
+  var ua = navigator.userAgent, mine = /Mac/.test(ua) ? "macos" : /Windows/.test(ua) ? "windows" : "";
+  if (B.version) document.getElementById("eb").textContent = "Private beta · " + B.version;
+  document.querySelectorAll(".plat").forEach(function (card) {
     var os = card.dataset.os, f = F[os] || {};
+    if (os === mine) { card.querySelector(".rec").hidden = false; card.parentNode.prepend(card); }
     if (!f.url) return;
     any = true;
     var a = card.querySelector("[data-dl]");
-    a.href = f.url; a.removeAttribute("aria-disabled"); a.setAttribute("download", "");
+    a.href = f.url; a.removeAttribute("aria-disabled");
+    a.addEventListener("click", function () { if (window.Coffre) Coffre.track("download-" + os); });
     card.querySelector("[data-file]").textContent = f.file || f.url.split("/").pop();
-    card.querySelector("[data-size]").textContent = mb(f.bytes);
+    if (f.bytes) card.querySelector("[data-size]").textContent = Math.round(f.bytes / 1e6) + " MB";
     if (f.sha256) {
       card.querySelector("[data-sha]").textContent = f.sha256;
-      var c = card.querySelector("[data-copy]");
-      c.classList.remove("hidden");
+      var c = card.querySelector("[data-copy]"); c.hidden = false;
       c.addEventListener("click", function () {
-        try { navigator.clipboard.writeText(f.sha256).then(function () { c.textContent = "Copied"; setTimeout(function () { c.textContent = "Copy"; }, 1500); }); } catch (e) {}
+        try { navigator.clipboard.writeText(f.sha256).then(function () { c.classList.add("ok"); c.setAttribute("aria-label", "Copied"); setTimeout(function () { c.classList.remove("ok"); c.setAttribute("aria-label", "Copy the SHA-256"); }, 1500); }); } catch (e) {}
       });
     }
-    var vt = card.querySelector("[data-vt]");
     if (f.virustotal) {
-      vt.innerHTML = "";
-      var l = document.createElement("a");
-      l.href = f.virustotal; l.rel = "noopener"; l.target = "_blank";
-      l.textContent = f.scan ? f.scan + " engines flag it" : "See the report";
-      if (f.scan && /^0\s*\//.test(f.scan)) l.className = "vt-ok";
-      vt.appendChild(l);
+      var vt = card.querySelector("[data-vt]"), l = document.createElement("a");
+      l.className = "vt"; l.href = f.virustotal; l.target = "_blank"; l.rel = "noopener";
+      l.innerHTML = '<svg><use href="#i-shield"/></svg>';
+      l.appendChild(document.createTextNode(f.scan ? f.scan + " engines flag it" : "See the report"));
+      vt.innerHTML = ""; vt.appendChild(l);
     }
-    var n = document.querySelector('[data-name="' + os + '"]');
-    if (n && f.file) n.textContent = f.file;
+    var n = document.querySelector('[data-name="' + os + '"]'); if (n && f.file) n.textContent = f.file;
   });
-  if (!any) document.getElementById("closed").classList.remove("hidden");
+  if (!any) { document.getElementById("closed").hidden = false; document.getElementById("platforms").hidden = true; }
 })();
 </script>
 </body>

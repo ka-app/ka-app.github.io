@@ -1,71 +1,122 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bg="orb" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Opening Ka the first time · Ka</title>
-<meta name="description" content="Ka's beta isn't code-signed yet. How to open it on Windows and Mac, how to check the file, and how to see that it stays offline.">
+<meta name="description" content="Ka's beta isn't code-signed yet. How to open it on Mac and Windows, check the file, and see that it stays offline.">
 <link rel="canonical" href="https://ka-app.github.io/first-launch.html">
+<meta name="robots" content="index,follow">
 <meta name="theme-color" content="#09090B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2360A5FA'/%3E%3Cstop offset='1' stop-color='%231E3A8A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='40' height='40' rx='12' fill='url(%23g)'/%3E%3Cpath d='M14 13v17a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4V13M14 13h3.4M34 13h-3.4' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="sub.css">
+<link rel="apple-touch-icon" href="media/icon-180.png">
+<link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="beta.css">
 </head>
 <body>
-<main>
-  <a class="back" href="download.html">&larr; Back to the download</a>
-  <h1>Opening Ka the first time</h1>
-  <p class="lede">The beta isn't code-signed yet, so Windows and macOS don't know who made it and show a warning. Here's how to open it anyway, and how to check it's safe first.</p>
-  <nav class="tabs" aria-label="Jump to"><a href="#windows">Windows</a><a href="#mac">Mac</a><a href="#check">Check the file</a><a href="#offline">Check it stays offline</a></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><linearGradient id="g-brand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--from)"/><stop offset="1" style="stop-color:var(--to)"/></linearGradient></defs>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 11a7 7 0 0014 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6 2.5h8l4.5 4.5v14.5H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2.5V7h4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 13h6M9 16.5h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 7l8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.5" cy="9.5" r="1.8" fill="currentColor"/><path d="M3.5 17l5-5 4 4 3-3 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.5" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lr" viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-off" viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 4.2-2.6M19 12.9a10 10 0 0 0-2.1-1.6M1.9 9.3a15 15 0 0 1 3.6-2.5M22.1 9.3A15 15 0 0 0 11 5.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="20" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="logo-ka" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="12" fill="url(#g-brand)"/><path d="M14 13v17a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4V13M14 13h3.4M34 13h-3.4" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-4zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z" fill="currentColor"/></symbol>
+  <symbol id="i-win" viewBox="0 0 24 24"><path d="M3 5.3l7.4-1v7.2H3zM11.3 4.2L21 3v8.5h-9.7zM3 12.5h7.4v7.2L3 18.7zM11.3 12.5H21V21l-9.7-1.3z" fill="currentColor"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 10l3 2.5L7 15M12.5 15H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
 
-  <div class="note info">
-    <b>Why isn't it signed?</b>
-    <p>A signature proves who published an app. It costs about €100 a year on Mac and €200 a year on Windows. We'll buy both before the public launch. For a small beta, we'd rather spend that once we know people want Ka. A signature says who made the app. It doesn't say what the app does: for that, check the file and watch the network (below).</p>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="./" title="Ka: your double, the part of you that remembers"><svg><use href="#logo-ka"/></svg>Ka</a>
+  <a class="l" href="download.html">Download</a><a class="l" href="first-launch.html" aria-current=page>Opening Ka</a><a class="l" href="./#faq">FAQ</a>
+  <a class="shimmer navcta show" href="./#join" style="height:38px;padding:0 16px;font-size:14px"><span class="spark"><i></i></span><span class="back"></span>Get early access<span class="hi"></span></a>
+</nav>
+
+<main id="top">
+<section class="hero sub">
+  <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+  <div class="dots" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow fade"><span class="sb sb-b" aria-hidden="true"></span><span class="sb sb-t" aria-hidden="true"></span><span class="eb-in"><svg class="wifi" viewBox="0 0 24 24" aria-hidden="true"><circle class="w0" cx="12" cy="19" r="1.5"/><path class="w1" d="M8.6 15.4a4.8 4.8 0 0 1 6.8 0"/><path class="w2" d="M5.3 12.1a9.5 9.5 0 0 1 13.4 0"/><path class="w3" d="M2 8.8a14 14 0 0 1 20 0"/><path class="ws" pathLength="1" d="M4 4l16 16"/></svg><span class="shiny" id="eb">Private beta · Help</span></span></span>
+      <h1>Opening Ka the first time.</h1>
+      <p class="lede fade">The beta isn't code-signed yet, so your computer doesn't know who made it and warns you. Here's how to check it, then open it.</p>
+      <div class="seg fade" role="tablist" aria-label="Your computer"><button type="button" role="tab" aria-selected="true" aria-controls="p-mac" id="t-mac"><svg><use href="#i-apple"/></svg>Mac</button><button type="button" role="tab" aria-selected="false" aria-controls="p-win" id="t-win"><svg><use href="#i-win"/></svg>Windows</button></div>
+    </div>
   </div>
+</section>
 
-  <h2 id="windows">Windows</h2>
-  <ol class="steps">
-    <li>Double-click <code>Ka_…_x64-setup.exe</code>. A blue window says <b>"Windows protected your PC"</b>.</li>
-    <li>Click <b>More info</b> (small link under the text).</li>
-    <li>Check that the file name is the one you downloaded, then click <b>Run anyway</b>.</li>
-    <li>The installer starts. Ka installs for your user only, no administrator rights needed.</li>
-  </ol>
-  <p>If your browser blocks the download ("not commonly downloaded"), open the downloads list, click the three dots next to the file and choose <b>Keep</b>, then <b>Keep anyway</b>.</p>
-  <p>If Microsoft Defender quarantines it, please tell us (reply to your invite email): it's a false positive we need to report to Microsoft. Don't turn off your antivirus for Ka.</p>
+<section class="tight" style="padding-top:8px">
+  <div class="wrap">
+    <div class="panel-os" id="p-mac" role="tabpanel" aria-labelledby="t-mac"><ol class="steps"><li class="fade"><div class="mc"><div class="in"><span class="n" aria-hidden="true"></span><div><h3>Drag Ka into Applications</h3><p>Open the <code>.dmg</code> you downloaded and drag Ka onto the Applications folder.</p></div></div></div></li><li class="fade"><div class="mc"><div class="in"><span class="n" aria-hidden="true"></span><div><h3>Open it once, then click Done</h3><p>macOS says it can't verify Ka. Click <b>Done</b>, not Move to Trash.</p></div></div></div></li><li class="fade"><div class="mc"><div class="in"><span class="n" aria-hidden="true"></span><div><h3>Open Anyway</h3><p>Go to <b>System Settings → Privacy &amp; Security</b> and scroll to Security. Next to "Ka was blocked", click <b>Open Anyway</b>.</p></div></div></div></li><li class="fade"><div class="mc"><div class="in"><span class="n" aria-hidden="true"></span><div><h3>Confirm, and you're in</h3><p>Enter your password or use Touch ID, then <b>Open Anyway</b> once more. From now on, Ka opens like any other app.</p></div></div></div></li></ol><p class="note fade">Since macOS 15 Sequoia, right-click → Open no longer skips the warning. The steps above are the way.</p></div>
+    <div class="panel-os" id="p-win" role="tabpanel" aria-labelledby="t-win" hidden><ol class="steps"><li class="fade"><div class="mc"><div class="in"><span class="n" aria-hidden="true"></span><div><h3>Run the installer</h3><p>Double-click <code>Ka_…_x64-setup.exe</code>. A blue window says "Windows protected your PC".</p></div></div></div></li><li class="fade"><div class="mc"><div class="in"><span class="n" aria-hidden="true"></span><div><h3>More info</h3><p>Click the small <b>More info</b> link under the text.</p></div></div></div></li><li class="fade"><div class="mc"><div class="in"><span class="n" aria-hidden="true"></span><div><h3>Run anyway</h3><p>Check that the file name matches your download, then click <b>Run anyway</b>.</p></div></div></div></li><li class="fade"><div class="mc"><div class="in"><span class="n" aria-hidden="true"></span><div><h3>Done</h3><p>Ka installs for your user only. No administrator rights needed.</p></div></div></div></li></ol></div>
+  </div>
+</section>
 
-  <h2 id="mac">Mac</h2>
-  <ol class="steps">
-    <li>Open the <code>.dmg</code> and drag <b>Ka</b> into <b>Applications</b>.</li>
-    <li>Open Ka from Applications. macOS says it <b>can't verify</b> the app. Click <b>Done</b> (not "Move to Trash").</li>
-    <li>Open <b>System Settings → Privacy &amp; Security</b> and scroll down to <b>Security</b>. You'll see "Ka was blocked to protect your Mac". Click <b>Open Anyway</b>.</li>
-    <li>Confirm with your password or Touch ID, then click <b>Open Anyway</b> once more. From now on, Ka opens normally.</li>
-  </ol>
-  <p>Since macOS 15 Sequoia, right-click → Open no longer skips the warning: the steps above are the way.</p>
-  <p><b>If macOS says Ka "is damaged and can't be opened"</b>, the file isn't broken: macOS says this about unsigned apps downloaded from the internet. In Terminal, run:</p>
-  <pre><code>xattr -dr com.apple.quarantine /Applications/Ka.app</code></pre>
-  <p>This removes the "downloaded from the internet" flag from Ka only. Then open Ka again.</p>
-
-  <h2 id="check">Check the file first</h2>
-  <p>On the <a href="download.html">download page</a>, each installer shows its SHA-256 checksum and a VirusTotal report. Compute the checksum of the file you got:</p>
-  <p><b>Windows</b> (PowerShell): <code>Get-FileHash .\Downloads\Ka_…_x64-setup.exe</code></p>
-  <p><b>Mac</b> (Terminal): <code>shasum -a 256 ~/Downloads/Ka_…_aarch64.dmg</code></p>
-  <p>Same string as on the page = same file we built and scanned. Different = don't open it, and tell us.</p>
-
-  <h2 id="offline">Check it stays offline</h2>
-  <p>Ka needs the internet once: to download its AI models at first launch (from Hugging Face, each file checked by SHA-256). You can also install them from a folder and never connect at all. After that, Ka works with no network.</p>
-  <ul>
-    <li><b>In Ka:</b> <b>Settings → Network</b> lists every connection Ka has ever made, with the address and the reason.</li>
-    <li><b>The simple test:</b> once the models are installed, turn Wi-Fi off and ask a question. Same answer, same speed.</li>
-    <li><b>The strict test:</b> on Mac, install <a href="https://objective-see.org/products/lulu.html" rel="noopener">LuLu</a> (free, open source) and watch it while you use Ka. On Windows, open <code>resmon</code> → Network tab and look for Ka's processes, or block Ka in Windows Defender Firewall: everything keeps working.</li>
-  </ul>
-  <p>Ka checks for updates only if you turn that on (off by default), and then sends one plain request with no ID.</p>
-
-  <h2>Uninstall</h2>
-  <p><b>Windows:</b> Settings → Apps → Ka → Uninstall. <b>Mac:</b> drag Ka from Applications to the Trash. Your vaults stay where you created them: delete those folders too if you want everything gone.</p>
-
-  <h2>Stuck?</h2>
-  <p>Reply to your invite email with your system version and a screenshot. We read every one.</p>
-
-  <footer><span>Ka. Made by an independent developer.</span><a href="download.html">Download</a><a href="privacy.html">Privacy</a></footer>
+<section class="tight" id="faq">
+  <div class="wrap">
+    <h2 class="fade" style="text-align:center">If something gets in the way.</h2>
+    <div class="faq fade">
+      <details><summary>macOS says Ka "is damaged"<svg><use href="#i-plus"/></svg></summary><div class="dc"><p>The file isn't broken: that's what macOS says about unsigned apps from the internet. In Terminal, run this, then open Ka again. It only removes the "downloaded from the internet" flag from Ka.</p><span class="code">xattr -dr com.apple.quarantine /Applications/Ka.app</span></div></details>
+      <details><summary>My browser blocked the download<svg><use href="#i-plus"/></svg></summary><div class="dc"><p>Open the downloads list, click the three dots next to the file, then <b>Keep</b> and <b>Keep anyway</b>.</p></div></details>
+      <details><summary>My antivirus quarantined it<svg><use href="#i-plus"/></svg></summary><div class="dc"><p>Please tell us by replying to your invite email: it's a false positive we need to report. Don't turn your antivirus off for Ka.</p></div></details>
+      <details id="check"><summary>How do I know it's the right file?<svg><use href="#i-plus"/></svg></summary><div class="dc"><p>The <a href="download.html">download page</a> shows each installer's SHA-256 and its VirusTotal report. Compute yours and compare. Different string: don't open it, and tell us.</p><span class="code"><span class="k"># Mac</span>
+shasum -a 256 ~/Downloads/Ka_…_aarch64.dmg
+<span class="k"># Windows (PowerShell)</span>
+Get-FileHash .\Downloads\Ka_…_x64-setup.exe</span></div></details>
+      <details id="offline"><summary>How do I check it stays offline?<svg><use href="#i-plus"/></svg></summary><div class="dc"><p>Ka connects once, to download its models (or you install them from a folder). After that: <b>Settings → Network</b> lists every connection Ka has made. Turn Wi-Fi off and ask a question: same answer. Or watch it with <a href="https://objective-see.org/products/lulu.html" rel="noopener">LuLu</a> on Mac, or block it in the Windows firewall: everything keeps working.</p></div></details>
+      <details><summary>Why isn't it signed?<svg><use href="#i-plus"/></svg></summary><div class="dc"><p>A signature costs about €100 a year on Mac and €200 on Windows. We'll buy both before the public launch. Note that a signature says who made an app, not what it does: checking the file and the network tells you more.</p></div></details>
+      <details><summary>How do I uninstall it?<svg><use href="#i-plus"/></svg></summary><div class="dc"><p>Mac: drag Ka from Applications to the Trash. Windows: Settings → Apps → Ka → Uninstall. Your vaults stay where you created them: delete those folders too if you want everything gone.</p></div></details>
+      <details><summary>Still stuck?<svg><use href="#i-plus"/></svg></summary><div class="dc"><p>Reply to your invite email with your system version and a screenshot. We read every one.</p></div></details>
+    </div>
+  </div>
+</section>
 </main>
+<footer><div class="wrap"><span>Ka. Made by an independent developer.</span><a href="download.html">Download</a><a href="first-launch.html">Opening Ka</a><a href="privacy.html">Privacy</a></div></footer>
+
+<script src="beta.js"></script>
+<script src="core.js"></script>
+<script>window.Ka && Ka.setTheme("dark");</script>
+<script src="kabg.js" defer></script>
+<script src="ka-fx.js" defer></script>
+<script>
+(function () {
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, {threshold: .12});
+  $$(".fade").forEach(function (el, i) { if (el.closest(".hero")) setTimeout(function () { el.classList.add("in"); }, 200 + i * 110); else io.observe(el); });
+  $$(".mc").forEach(function (c) {
+    c.addEventListener("pointermove", function (e) { var r = c.getBoundingClientRect(); c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px"); });
+    c.addEventListener("pointerleave", function () { c.style.setProperty("--mx", "-400px"); c.style.setProperty("--my", "-400px"); });
+  });
+})();
+</script>
+<script>
+(function () {
+  var tabs = { mac: document.getElementById("t-mac"), win: document.getElementById("t-win") };
+  function show(k) { Object.keys(tabs).forEach(function (t) { var on = t === k; tabs[t].setAttribute("aria-selected", on); document.getElementById("p-" + t).hidden = !on; document.querySelectorAll("#p-" + t + " .fade").forEach(function (el) { el.classList.add("in"); }); }); }
+  tabs.mac.addEventListener("click", function () { show("mac"); });
+  tabs.win.addEventListener("click", function () { show("win"); });
+  if (/Windows/.test(navigator.userAgent) || location.hash === "#windows") show("win");
+  var h = location.hash && document.getElementById(location.hash.slice(1));
+  if (h && h.tagName === "DETAILS") h.open = true;
+})();
+</script>
 </body>
 </html>
