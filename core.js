@@ -38,8 +38,8 @@
 
   var ref = new URLSearchParams(location.search).get("ref") || document.referrer || "direct";
   var MSG = {
-    beta: "You're on the list. We'll email you once, when your invite is ready.",
-    founder: "Done. You'll hear about founder pricing before anyone else.",
+    beta: "You're on the list. One short email per release, nothing else.",
+    founder: "Thank you. You'll be the first to know when supporter licences open.",
     bad: "Please enter a valid email.",
     fail: "Something went wrong. Please try again in a minute.",
     preview: "Preview: no form service is connected yet, so nothing was sent."

@@ -7,7 +7,7 @@
    realVideo: path of the real, unedited screen recording (e.g. "media/ka-real.mp4").
               Empty keeps the "Ka, for real" section hidden.               */
 window.KA_BETA = {
-  open: false,
+  open: true,   // Ka is open source: downloads are public (3 December 2026)
   version: "0.2.0 beta 2",
   date: "2 December 2026",
   realVideo: "media/ka-real.mp4",
