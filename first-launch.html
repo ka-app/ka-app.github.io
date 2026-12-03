@@ -45,8 +45,8 @@
 
 <nav class="nav" aria-label="Main">
   <a class="brand" href="./" title="Ka: your double, the part of you that remembers"><svg><use href="#logo-ka"/></svg>Ka</a>
-  <a class="l" href="download.html">Download</a><a class="l" href="first-launch.html" aria-current=page>Opening Ka</a><a class="l" href="./#faq">FAQ</a>
-  <a class="shimmer navcta show" href="./#join" style="height:38px;padding:0 16px;font-size:14px"><span class="spark"><i></i></span><span class="back"></span>Get early access<span class="hi"></span></a>
+  <a class="l" href="download.html">Download</a><a class="l" href="first-launch.html" aria-current=page>Opening Ka</a><a class="l" href="./#faq">FAQ</a><a class="l" href="https://github.com/ka-app/ka">GitHub</a>
+  <a class="shimmer navcta show" href="https://github.com/ka-app/ka" style="height:38px;padding:0 16px;font-size:14px"><span class="spark"><i></i></span><span class="back"></span>Source code<span class="hi"></span></a>
 </nav>
 
 <main id="top">
@@ -55,7 +55,7 @@
   <div class="dots" aria-hidden="true"></div>
   <div class="wrap">
     <div class="head">
-      <span class="eyebrow fade"><span class="sb sb-b" aria-hidden="true"></span><span class="sb sb-t" aria-hidden="true"></span><span class="eb-in"><svg class="wifi" viewBox="0 0 24 24" aria-hidden="true"><circle class="w0" cx="12" cy="19" r="1.5"/><path class="w1" d="M8.6 15.4a4.8 4.8 0 0 1 6.8 0"/><path class="w2" d="M5.3 12.1a9.5 9.5 0 0 1 13.4 0"/><path class="w3" d="M2 8.8a14 14 0 0 1 20 0"/><path class="ws" pathLength="1" d="M4 4l16 16"/></svg><span class="shiny" id="eb">Private beta · Help</span></span></span>
+      <span class="eyebrow fade"><span class="sb sb-b" aria-hidden="true"></span><span class="sb sb-t" aria-hidden="true"></span><span class="eb-in"><svg class="wifi" viewBox="0 0 24 24" aria-hidden="true"><circle class="w0" cx="12" cy="19" r="1.5"/><path class="w1" d="M8.6 15.4a4.8 4.8 0 0 1 6.8 0"/><path class="w2" d="M5.3 12.1a9.5 9.5 0 0 1 13.4 0"/><path class="w3" d="M2 8.8a14 14 0 0 1 20 0"/><path class="ws" pathLength="1" d="M4 4l16 16"/></svg><span class="shiny" id="eb">Beta · Help</span></span></span>
       <h1>Opening Ka the first time.</h1>
       <p class="lede fade">The beta isn't code-signed yet, so your computer doesn't know who made it and warns you. Here's how to check it, then open it.</p>
       <div class="seg fade" role="tablist" aria-label="Your computer"><button type="button" role="tab" aria-selected="true" aria-controls="p-mac" id="t-mac"><svg><use href="#i-apple"/></svg>Mac</button><button type="button" role="tab" aria-selected="false" aria-controls="p-win" id="t-win"><svg><use href="#i-win"/></svg>Windows</button></div>
@@ -76,20 +76,20 @@
     <div class="faq fade">
       <details><summary>macOS says Ka "is damaged"<svg><use href="#i-plus"/></svg></summary><div class="dc"><p>The file isn't broken: that's what macOS says about unsigned apps from the internet. In Terminal, run this, then open Ka again. It only removes the "downloaded from the internet" flag from Ka.</p><span class="code">xattr -dr com.apple.quarantine /Applications/Ka.app</span></div></details>
       <details><summary>My browser blocked the download<svg><use href="#i-plus"/></svg></summary><div class="dc"><p>Open the downloads list, click the three dots next to the file, then <b>Keep</b> and <b>Keep anyway</b>.</p></div></details>
-      <details><summary>My antivirus quarantined it<svg><use href="#i-plus"/></svg></summary><div class="dc"><p>Please tell us by replying to your invite email: it's a false positive we need to report. Don't turn your antivirus off for Ka.</p></div></details>
+      <details><summary>My antivirus quarantined it<svg><use href="#i-plus"/></svg></summary><div class="dc"><p>Please tell us in <a href="https://github.com/ka-app/ka/issues">a GitHub issue</a>: it's a false positive we need to report. Don't turn your antivirus off for Ka.</p></div></details>
       <details id="check"><summary>How do I know it's the right file?<svg><use href="#i-plus"/></svg></summary><div class="dc"><p>The <a href="download.html">download page</a> shows each installer's SHA-256 and its VirusTotal report. Compute yours and compare. Different string: don't open it, and tell us.</p><span class="code"><span class="k"># Mac</span>
 shasum -a 256 ~/Downloads/Ka_…_aarch64.dmg
 <span class="k"># Windows (PowerShell)</span>
 Get-FileHash .\Downloads\Ka_…_x64-setup.exe</span></div></details>
       <details id="offline"><summary>How do I check it stays offline?<svg><use href="#i-plus"/></svg></summary><div class="dc"><p>Ka connects once, to download its models (or you install them from a folder). After that: <b>Settings → Network</b> lists every connection Ka has made. Turn Wi-Fi off and ask a question: same answer. Or watch it with <a href="https://objective-see.org/products/lulu.html" rel="noopener">LuLu</a> on Mac, or block it in the Windows firewall: everything keeps working.</p></div></details>
-      <details><summary>Why isn't it signed?<svg><use href="#i-plus"/></svg></summary><div class="dc"><p>A signature costs about €100 a year on Mac and €200 on Windows. We'll buy both before the public launch. Note that a signature says who made an app, not what it does: checking the file and the network tells you more.</p></div></details>
+      <details><summary>Why isn't it signed?<svg><use href="#i-plus"/></svg></summary><div class="dc"><p>A signature costs about €100 a year on Mac and €200 on Windows. Supporter licences pay for both. Note that a signature says who made an app, not what it does: checking the file and the network tells you more.</p></div></details>
       <details><summary>How do I uninstall it?<svg><use href="#i-plus"/></svg></summary><div class="dc"><p>Mac: drag Ka from Applications to the Trash. Windows: Settings → Apps → Ka → Uninstall. Your vaults stay where you created them: delete those folders too if you want everything gone.</p></div></details>
-      <details><summary>Still stuck?<svg><use href="#i-plus"/></svg></summary><div class="dc"><p>Reply to your invite email with your system version and a screenshot. We read every one.</p></div></details>
+      <details><summary>Still stuck?<svg><use href="#i-plus"/></svg></summary><div class="dc"><p>Open <a href="https://github.com/ka-app/ka/issues">a GitHub issue</a> with your system version and a screenshot. We read every one.</p></div></details>
     </div>
   </div>
 </section>
 </main>
-<footer><div class="wrap"><span>Ka. Made by an independent developer.</span><a href="download.html">Download</a><a href="first-launch.html">Opening Ka</a><a href="privacy.html">Privacy</a></div></footer>
+<footer><div class="wrap"><span>Ka. Free and open source software (AGPL-3.0), made by an independent developer.</span><a href="https://github.com/ka-app/ka">GitHub</a><a href="download.html">Download</a><a href="first-launch.html">Opening Ka</a><a href="privacy.html">Privacy</a></div></footer>
 
 <script src="beta.js"></script>
 <script src="core.js"></script>

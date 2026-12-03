@@ -44,8 +44,8 @@
 
 <nav class="nav" aria-label="Main">
   <a class="brand" href="./" title="Ka: your double, the part of you that remembers"><svg><use href="#logo-ka"/></svg>Ka</a>
-  <a class="l" href="download.html" aria-current=page>Download</a><a class="l" href="first-launch.html">Opening Ka</a><a class="l" href="./#faq">FAQ</a>
-  <a class="shimmer navcta show" href="./#join" style="height:38px;padding:0 16px;font-size:14px"><span class="spark"><i></i></span><span class="back"></span>Get early access<span class="hi"></span></a>
+  <a class="l" href="download.html" aria-current=page>Download</a><a class="l" href="first-launch.html">Opening Ka</a><a class="l" href="./#faq">FAQ</a><a class="l" href="https://github.com/ka-app/ka">GitHub</a>
+  <a class="shimmer navcta show" href="https://github.com/ka-app/ka" style="height:38px;padding:0 16px;font-size:14px"><span class="spark"><i></i></span><span class="back"></span>Source code<span class="hi"></span></a>
 </nav>
 
 <main id="top">
@@ -54,10 +54,10 @@
   <div class="dots" aria-hidden="true"></div>
   <div class="wrap">
     <div class="head">
-      <span class="eyebrow fade"><span class="sb sb-b" aria-hidden="true"></span><span class="sb sb-t" aria-hidden="true"></span><span class="eb-in"><svg class="wifi" viewBox="0 0 24 24" aria-hidden="true"><circle class="w0" cx="12" cy="19" r="1.5"/><path class="w1" d="M8.6 15.4a4.8 4.8 0 0 1 6.8 0"/><path class="w2" d="M5.3 12.1a9.5 9.5 0 0 1 13.4 0"/><path class="w3" d="M2 8.8a14 14 0 0 1 20 0"/><path class="ws" pathLength="1" d="M4 4l16 16"/></svg><span class="shiny" id="eb">Private beta · Free</span></span></span>
+      <span class="eyebrow fade"><span class="sb sb-b" aria-hidden="true"></span><span class="sb sb-t" aria-hidden="true"></span><span class="eb-in"><svg class="wifi" viewBox="0 0 24 24" aria-hidden="true"><circle class="w0" cx="12" cy="19" r="1.5"/><path class="w1" d="M8.6 15.4a4.8 4.8 0 0 1 6.8 0"/><path class="w2" d="M5.3 12.1a9.5 9.5 0 0 1 13.4 0"/><path class="w3" d="M2 8.8a14 14 0 0 1 20 0"/><path class="ws" pathLength="1" d="M4 4l16 16"/></svg><span class="shiny" id="eb">Beta · Free and open source</span></span></span>
       <h1>Download Ka.</h1>
-      <p class="lede fade">Your files stay on your computer, and so does Ka. Free during the beta, for Mac and Windows.</p>
-      <ul class="trust fade" aria-label="Privacy guarantees"><li><svg><use href="#i-check"/></svg>No account</li><li><svg><use href="#i-check"/></svg>No telemetry</li><li><svg><use href="#i-check"/></svg>Encrypted vault</li><li><svg><use href="#i-check"/></svg>Works offline</li></ul>
+      <p class="lede fade">Your files stay on your computer, and so does Ka. Free and open source, for Mac and Windows. Or <a href="https://github.com/ka-app/ka" style="color:var(--acc)">build it from source</a>.</p>
+      <ul class="trust fade" aria-label="Privacy guarantees"><li><svg><use href="#i-check"/></svg>Open source</li><li><svg><use href="#i-check"/></svg>No account</li><li><svg><use href="#i-check"/></svg>No telemetry</li><li><svg><use href="#i-check"/></svg>Encrypted vault</li><li><svg><use href="#i-check"/></svg>Works offline</li></ul>
     </div>
   </div>
 </section>
@@ -65,10 +65,10 @@
 <section class="tight" id="download" style="padding-top:24px">
   <div class="wrap">
     <div class="closed" id="closed" hidden><div class="mc fade"><div class="in">
-      <span class="gift-k">Invite only</span>
-      <h3 style="font-size:24px;letter-spacing:-.03em">The beta opens in small batches.</h3>
-      <p class="muted">Leave your email and you'll get one message with the download link when your turn comes. No newsletter.</p>
-      <a class="shimmer magnet" href="./#join" style="margin-top:8px"><span class="spark"><i></i></span><span class="back"></span>Request an invite<svg><use href="#i-arrow"/></svg><span class="hi"></span></a>
+      <span class="gift-k">Building</span>
+      <h3 style="font-size:24px;letter-spacing:-.03em">The next installers are on their way.</h3>
+      <p class="muted">Meanwhile, you can build Ka from source. Leave your email to get one message when they're out.</p>
+      <a class="shimmer magnet" href="https://github.com/ka-app/ka" style="margin-top:8px"><span class="spark"><i></i></span><span class="back"></span>Build from source<svg><use href="#i-arrow"/></svg><span class="hi"></span></a>
     </div></div></div>
     <div class="platforms" id="platforms">
       <div class="mc fade plat" data-os="macos"><div class="in">
@@ -92,7 +92,7 @@
         </dl>
       </div></div>
     </div>
-    <p class="note fade">Linux isn't ready yet. If you'd use it, say so <a href="./#join" style="color:var(--acc)">in the sign-up form</a>: that's how we decide.</p>
+    <p class="note fade">Linux isn't packaged yet. The code builds on Linux, and <a href="https://github.com/ka-app/ka" style="color:var(--acc)">help with a package</a> is welcome.</p>
   </div>
 </section>
 
@@ -101,7 +101,7 @@
     <h2 class="fade" style="text-align:center">Before you open it.</h2>
     <p class="sec-lede fade">An unknown app asking for your files should earn your trust. Here's how to check this one.</p>
     <div class="trio">
-      <div class="mc fade"><div class="in"><span class="ic"><svg><use href="#i-lock"/></svg></span><h3>Not code-signed yet</h3><p>Signing costs about €300 a year, so we're buying it before the public launch. Until then your computer shows a warning, and opening Ka takes three clicks. <a href="first-launch.html">Here's how.</a></p></div></div>
+      <div class="mc fade"><div class="in"><span class="ic"><svg><use href="#i-lock"/></svg></span><h3>Not code-signed yet</h3><p>Signing costs about €300 a year. Supporter licences pay for it. Until then your computer shows a warning, and opening Ka takes three clicks. <a href="first-launch.html">Here's how.</a></p></div></div>
       <div class="mc fade"><div class="in"><span class="ic"><svg><use href="#i-term"/></svg></span><h3>Same file we built</h3><p>Compare the SHA-256 above with the one of your download. Same string, same file.</p><span class="code"><span class="k"># Mac</span>
 shasum -a 256 <span data-name="macos">Ka.dmg</span>
 <span class="k"># Windows (PowerShell)</span>
@@ -119,12 +119,12 @@ Get-FileHash <span data-name="windows">Ka-setup.exe</span></span></div></div>
       <details><summary>Updates: only if you ask<svg><use href="#i-plus"/></svg></summary><div class="dc"><p>Update checks are off by default. Turn them on and Ka sends one plain request at startup, with no ID and no statistics. Installing is always your call.</p></div></details>
       <details><summary>Your files, questions and answers: never<svg><use href="#i-plus"/></svg></summary><div class="dc"><p>There's no account and no server. Everything is indexed, transcribed and answered on your computer, in an encrypted vault.</p></div></details>
       <details><summary>How to check all of this yourself<svg><use href="#i-plus"/></svg></summary><div class="dc"><p>Ka lists every connection it has made in <b>Settings → Network</b>. Or turn Wi-Fi off once the models are installed, or watch it with a firewall. <a href="first-launch.html#offline">Step by step</a>.</p></div></details>
-      <details><summary>Found a bug?<svg><use href="#i-plus"/></svg></summary><div class="dc"><p>Reply to your invite email, with a screenshot if you can. A question it refused but should have answered is the most useful thing you can send. Beta testers pay €29 instead of €49 when Ka goes paid.</p></div></details>
+      <details><summary>Found a bug?<svg><use href="#i-plus"/></svg></summary><div class="dc"><p>Open an issue <a href="https://github.com/ka-app/ka/issues">on GitHub</a>, with a screenshot if you can, but never with your real files. A question it refused but should have answered is the most useful thing you can send. Security issues go through <a href="https://github.com/ka-app/ka/security">private reporting</a>.</p></div></details>
     </div>
   </div>
 </section>
 </main>
-<footer><div class="wrap"><span>Ka. Made by an independent developer.</span><a href="download.html">Download</a><a href="first-launch.html">Opening Ka</a><a href="privacy.html">Privacy</a></div></footer>
+<footer><div class="wrap"><span>Ka. Free and open source software (AGPL-3.0), made by an independent developer.</span><a href="https://github.com/ka-app/ka">GitHub</a><a href="download.html">Download</a><a href="first-launch.html">Opening Ka</a><a href="privacy.html">Privacy</a></div></footer>
 
 <script src="beta.js"></script>
 <script src="core.js"></script>
@@ -146,7 +146,7 @@ Get-FileHash <span data-name="windows">Ka-setup.exe</span></span></div></div>
 (function () {
   var B = window.KA_BETA || {}, F = B.files || {}, any = false;
   var ua = navigator.userAgent, mine = /Mac/.test(ua) ? "macos" : /Windows/.test(ua) ? "windows" : "";
-  if (B.version) document.getElementById("eb").textContent = "Private beta · " + B.version;
+  if (B.version) document.getElementById("eb").textContent = "Version " + B.version + " · Open source";
   document.querySelectorAll(".plat").forEach(function (card) {
     var os = card.dataset.os, f = F[os] || {};
     if (os === mine) { card.querySelector(".rec").hidden = false; card.parentNode.prepend(card); }

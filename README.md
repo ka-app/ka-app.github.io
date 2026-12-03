@@ -2,6 +2,6 @@
 
 ![Ka refuses when it has no source](media/ka-refusal.gif)
 
-Landing page for Ka, a private second brain that runs on your computer. Every answer cites its source, or it says nothing.
+Website of [Ka](https://github.com/ka-app/ka), a free and open source second brain that runs on your computer. Every answer cites its source, or it says nothing.
 
-Static site served by GitHub Pages. Signups (beta and founder) go to Formspree; the endpoint is set at the top of `core.js`.
+Static site served by GitHub Pages. Signups (release notes and supporter offer) go to Formspree; the endpoint is set at the top of `core.js`.
